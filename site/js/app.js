@@ -6,6 +6,7 @@ import {
 import { zip } from './zip.js';
 import { setLang, detect, remember, t, getLang } from './i18n.js';
 import { shrinkImage, readFile } from './image.js';
+import { listDrafts, saveDraft, deleteDraft, draftName, MAX_DRAFTS } from './drafts.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -42,6 +43,62 @@ function save() {
   try { localStorage.setItem(KEY, exportModel(model)); } catch { $('#status').textContent = t('Could not save the design in this browser: it lasts until you close the page. Use Save design (.json) to keep it.'); }
 }
 addEventListener('pagehide', save);
+// ---------------------------------------------------------------- drafts (named snapshots kept in this browser)
+
+function initDrafts() {
+  const save = () => {
+    const name = draftName(model.name, new Date(), $('#draft-name').value);
+    const r = saveDraft(localStorage, exportModel(model), name);
+    if (!r.ok) { status(r.error); return; }
+    $('#draft-name').value = '';
+    status(t('Draft saved: {n}').replace('{n}', name));
+    renderDrafts();
+  };
+  $('#draft-save').addEventListener('click', save);
+  $('#draft-dock').addEventListener('click', save);
+  $('#draft-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); save(); } });
+  renderDrafts();
+}
+
+function renderDrafts() {
+  const list = listDrafts(localStorage);
+  $('#drafts-count').textContent = list.length ? `${list.length}/${MAX_DRAFTS}` : '';
+  const ul = $('#drafts-list');
+  ul.replaceChildren();
+  if (!list.length) {
+    const li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = t('No drafts yet.');
+    ul.append(li);
+    return;
+  }
+  for (const d of list) {
+    const li = document.createElement('li');
+    const label = document.createElement('span');
+    label.className = 'draft-name';
+    label.textContent = d.name;
+    const when = document.createElement('time');
+    when.textContent = new Date(d.savedAt).toLocaleString(getLang(), { dateStyle: 'short', timeStyle: 'short' });
+    const load = document.createElement('button');
+    load.type = 'button';
+    load.className = 'btn small ghost';
+    load.textContent = t('Load');
+    load.setAttribute('aria-label', `${t('Load')}: ${d.name}`);
+    load.addEventListener('click', () => {
+      if (!confirm(t('Load this draft? The design you are editing will be replaced.'))) return;
+      try { model = importModel(d.design); fitBase(); status(t('Draft loaded: {n}').replace('{n}', d.name)); changed(); } catch { status('That file is not a saved design.'); }
+    });
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'btn small ghost';
+    del.textContent = t('Delete');
+    del.setAttribute('aria-label', `${t('Delete')}: ${d.name}`);
+    del.addEventListener('click', () => { deleteDraft(localStorage, d.id); renderDrafts(); });
+    li.append(label, when, load, del);
+    ul.append(li);
+  }
+}
+
 function status(msg) { $('#status').textContent = msg ? t(msg) : ''; }
 
 // ---------------------------------------------------------------- model <-> controls
@@ -776,6 +833,7 @@ function initDownloads() {
     model = sanitize({}); fitBase(); status(''); changed();
   };
   $('#reset').addEventListener('click', reset);
+  initDrafts();
   $('#reset-dock').addEventListener('click', reset);
   $('details', $('#panel-code')).addEventListener('toggle', renderPreview);
 }

@@ -195,3 +195,9 @@ td.ver { font: 600 .95rem var(--mono); }
 .num { display: grid; gap: .15rem; font-size: .8rem; color: var(--muted); }
 .num input { width: 100%; font: 500 .85rem var(--mono); padding: .3rem .4rem; background: var(--paper); color: var(--text); border: 1px solid var(--line); border-radius: 5px; }
 input[aria-invalid="true"] { border-color: #c0392b; outline-color: #c0392b; }
+.drafts { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .35rem; }
+.drafts li { display: grid; grid-template-columns: 1fr auto auto; gap: .1rem .5rem; align-items: center; padding: .4rem .5rem; border: 1px solid var(--line); border-radius: 6px; }
+.drafts li.empty { display: block; border-style: dashed; color: var(--muted); }
+.drafts .draft-name { font-weight: 600; overflow-wrap: anywhere; grid-column: 1 / -1; }
+.drafts time { color: var(--muted); font-size: .85rem; }
+#draft-name { flex: 1 1 8rem; min-width: 0; }

@@ -183,6 +183,16 @@
             <pre id="css-out" tabindex="0"></pre>
           </details>
           <hr>
+          <div class="field" id="drafts-box">
+            <span class="label">Drafts <output id="drafts-count"></output></span>
+            <div class="row">
+              <input type="text" id="draft-name" maxlength="60" autocomplete="off" spellcheck="false" aria-label="Draft name" placeholder="Draft name (optional)">
+              <button type="button" class="btn small" id="draft-save">Save draft</button>
+            </div>
+            <ul class="drafts" id="drafts-list"></ul>
+            <small>Kept in this browser only, up to 10. Loading a draft replaces the design you are editing.</small>
+          </div>
+          <hr>
           <div class="row">
             <button type="button" class="btn small" id="save">Save design (.json)</button>
             <label class="btn small ghost" for="load-file">Open design</label>
@@ -235,6 +245,7 @@
       <span id="dock-meta"></span>
     </div>
     <div class="dock-actions">
+      <button type="button" class="btn ghost" id="draft-dock" title="Keep a snapshot of this design in this browser">Save draft</button>
       <button type="button" class="btn ghost" id="reset-dock" title="Start over with the default design">Reset</button>
       <button type="button" class="btn primary" id="dl-zip">Download theme folder (.zip)</button>
       <button type="button" class="btn" id="dl-jar">Download provider JAR (.jar)</button>
