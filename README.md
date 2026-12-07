@@ -2,7 +2,7 @@
 
 Design a Keycloak login theme in your browser, preview it on desktop and mobile, and download it ready to install.
 
-**Live studio: <https://kctheme.hbenali.ovh>** (also at <https://hbenali.github.io/keycloak-theme-studio/>)
+**Live studio: <https://kctheme.hbenali.ovh>**
 
 Everything runs in the browser. Your logo, colours and texts are never uploaded.
 
