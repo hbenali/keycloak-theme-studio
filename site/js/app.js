@@ -771,10 +771,12 @@ function initDownloads() {
     if (!f) return;
     try { model = importModel(await readFile(f, 'text', 6 * 1024 * 1024)); fitBase(); status(''); changed(); } catch { status('That file is not a saved design.'); }
   });
-  $('#reset').addEventListener('click', () => {
+  const reset = () => {
     if (!confirm(t('Start over? Your current design will be lost.'))) return;
     model = sanitize({}); fitBase(); status(''); changed();
-  });
+  };
+  $('#reset').addEventListener('click', reset);
+  $('#reset-dock').addEventListener('click', reset);
   $('details', $('#panel-code')).addEventListener('toggle', renderPreview);
 }
 

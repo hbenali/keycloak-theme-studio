@@ -72,6 +72,7 @@ export const FR = {
   'Start over? Your current design will be lost.': 'Recommencer ? Votre conception actuelle sera perdue.',
   'Keycloak {v} has no keycloak.v2 theme: switched to the classic base.': "Keycloak {v} n'a pas de thème keycloak.v2 : base classique choisie.",
   'Pages in the preview were captured from Keycloak {v}.': "Les pages de l'aperçu ont été capturées sur Keycloak {v}.",
+  'Start over with the default design': 'Recommencer avec la conception par défaut',
   'Corner radius': 'Arrondi des coins', 'Card width': 'Largeur de la carte', 'Card shadow': 'Ombre de la carte',
   'None': 'Aucune', 'Soft': 'Douce', 'Strong': 'Forte',
   'Typeface': 'Police',
