@@ -120,6 +120,7 @@ pre { margin: .5rem 0 0; padding: .75rem; background: var(--code-bg); border: 1p
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
 .seg button { border: 0; background: var(--panel); color: var(--muted); padding: .28rem .7rem; font: 600 .9rem var(--body); cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--line); }
+.seg button:disabled { cursor: not-allowed; text-decoration: line-through; }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 
 .bench { display: flex; gap: 2.2rem; row-gap: 3.4rem; justify-content: center; align-items: flex-start; padding: 2rem 1.25rem 1rem; flex-wrap: wrap; --s: .6; }

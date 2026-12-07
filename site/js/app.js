@@ -124,6 +124,7 @@ function syncControls() {
   $('#bg-gradient').hidden = model.background.type !== 'gradient';
   $('#bg-image').hidden = model.background.type !== 'image';
   $('#switcher-box').hidden = model.colorMode !== 'auto';
+  syncSchemeButtons();
   $('#corner-field').hidden = !model.switcher.enabled;
   for (const u of Object.values(UPLOADS)) {
     const v = u.value();
@@ -559,6 +560,18 @@ function syncTipDemo(doc) {
   tip.style.setProperty('top', y + 'px');
   tip.style.setProperty('left', Math.round(r.left + 16) + 'px');
   tip.style.setProperty('pointer-events', 'none');
+}
+
+// "Always light" / "Always dark" themes have one palette: the other preview buttons would show nothing new.
+function syncSchemeButtons() {
+  const only = model.colorMode === 'auto' ? null : model.colorMode;
+  if (only && ui.scheme !== only) setPreviewScheme(only);
+  for (const b of $$('#schemes button')) {
+    const off = only !== null && b.dataset.scheme !== only;
+    b.disabled = off;
+    if (off) b.title = t(only === 'dark' ? 'This theme is always dark (Colour tab)' : 'This theme is always light (Colour tab)');
+    else b.removeAttribute('title');
+  }
 }
 
 function setPreviewScheme(s) {

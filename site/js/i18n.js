@@ -125,6 +125,7 @@ export const FR = {
   'Reset': 'Réinitialiser',
   'width': 'largeur', 'height': 'hauteur', 'scale': 'échelle',
   'Logo ': 'Logo ',
+  'This theme is always dark (Colour tab)': 'Ce thème est toujours sombre (onglet Couleur)', 'This theme is always light (Colour tab)': 'Ce thème est toujours clair (onglet Couleur)',
   'Page title': 'Titre de la page', 'Form': 'Formulaire', 'Social sign-in': 'Connexion sociale', 'Register link': "Lien d'inscription", 'Language selector': 'Sélecteur de langue',
   'Below 4.5:1, the minimum for body text (WCAG AA)': 'Sous 4,5:1, le minimum pour le texte courant (WCAG AA)',
   'Meets WCAG AA (4.5:1)': 'Respecte WCAG AA (4,5:1)',
