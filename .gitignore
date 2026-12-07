@@ -1,8 +1,8 @@
 # dependencies and build output
-node_modules/
-vendor/
-dist/
-coverage/
+/node_modules/
+/vendor/
+/dist/
+/coverage/
 *.out
 *.test
 

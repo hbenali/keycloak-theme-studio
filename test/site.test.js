@@ -60,3 +60,13 @@ test('every captured preview page carries a CSP that blocks other hosts and scri
   }
   assert.ok(n >= 100, `only ${n} snapshots found`);
 });
+
+// A "vendor/" line in .gitignore once dropped Keycloak's PatternFly CSS and fonts from the captured previews: the studio worked
+// locally and looked broken online. Nothing under site/ may be ignored by git.
+test('no file under site/ is ignored by git', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const repo = new URL('../', import.meta.url).pathname;
+  let out;
+  try { out = execFileSync('git', ['ls-files', '--others', '--ignored', '--exclude-standard', 'site'], { cwd: repo }).toString().trim(); } catch { return; } // not a git checkout (e.g. a source zip)
+  assert.equal(out, '', `ignored files under site/:\n${out.split('\n').slice(0, 5).join('\n')}`);
+});
