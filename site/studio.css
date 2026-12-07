@@ -122,7 +122,7 @@ pre { margin: .5rem 0 0; padding: .75rem; background: var(--code-bg); border: 1p
 .seg button + button { border-left: 1px solid var(--line); }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 
-.bench { display: flex; gap: 2.2rem; justify-content: center; align-items: flex-start; padding: 2rem 1.25rem 1rem; flex-wrap: wrap; --s: .6; }
+.bench { display: flex; gap: 2.2rem; row-gap: 3.4rem; justify-content: center; align-items: flex-start; padding: 2rem 1.25rem 1rem; flex-wrap: wrap; --s: .6; }
 .device { margin: 0; --w: 1280px; --h: 800px; }
 .device.phone { --w: 390px; --h: 844px; }
 .screen { width: calc(var(--w) * var(--s)); height: calc(var(--h) * var(--s)); overflow: hidden; background: #fff; position: relative; }
@@ -136,8 +136,8 @@ pre { margin: .5rem 0 0; padding: .75rem; background: var(--code-bg); border: 1p
 .notch { position: absolute; top: .85rem; left: 50%; width: 4.2rem; height: 1rem; transform: translateX(-50%); background: #0e1319; border-radius: 999px; z-index: 2; }
 .device figcaption { font: 500 .8rem var(--mono); color: var(--muted); text-align: center; padding: .45rem 0 .1rem; }
 .desktop figcaption { padding-bottom: .5rem; }
-.phone figcaption { position: absolute; left: 0; right: 0; bottom: -1.9rem; }
-.device figcaption span { opacity: .75; margin-left: .4rem; }
+.phone figcaption { position: absolute; left: 0; right: 0; top: 100%; white-space: nowrap; }
+.device figcaption span { margin-left: .4rem; }
 .note { max-width: 62ch; margin: 1.5rem auto 0; padding: 0 1.25rem; text-align: center; color: var(--muted); font-size: .92rem; }
 
 .dock { position: sticky; bottom: 0; z-index: 15; grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between; padding: .75rem 1.25rem; background: var(--panel); border-top: 1px solid var(--line); }
@@ -173,6 +173,11 @@ td.ver { font: 600 .95rem var(--mono); }
   .stage-bar { position: static; }
   .top { gap: .75rem; }
   .brand span { display: none; }
+}
+@media (max-width: 520px) {
+  .top { padding: 0 .6rem; gap: .4rem; }
+  .top nav { min-width: 0; overflow-x: auto; }
+  .top nav a { padding: .35rem .45rem; font-size: .9rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .btn, .preset, .pages button { transition: border-color .15s, background-color .15s; }

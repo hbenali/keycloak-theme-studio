@@ -427,6 +427,7 @@ const deviceOf = (frame) => (frame === frames.mobile ? 'mobile' : 'desktop');
 function applyTo(frame) {
   const doc = frame.contentDocument;
   if (!doc || !doc.documentElement || !doc.head || !doc.body) return;
+  if (doc.location.href === 'about:blank') return; // snapshot not loaded yet: it would inherit this page's CSP
   let style = doc.getElementById('kts-theme');
   if (!style) {
     style = doc.createElement('style');

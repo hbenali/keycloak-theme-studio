@@ -62,7 +62,9 @@ async function processPage(name) {
   let html = fs.readFileSync(path.join(dir, name), 'utf8');
   html = html.replace(/<script\b[\s\S]*?<\/script>/gi, '')
              .replace(/<link[^>]+rel="modulepreload"[^>]*>/gi, '')
-             .replace(/<meta[^>]+http-equiv="refresh"[^>]*>/gi, '');
+             .replace(/<meta[^>]+http-equiv="refresh"[^>]*>/gi, '')
+             // inline handlers and autofocus never run in the sandboxed preview and only log console errors
+             .replace(/<[a-z][^\s>/]*(?:"[^"]*"|'[^']*'|[^>"'])*>/gi, (tag) => tag.replace(/\s(?:on[a-z]+|autofocus)(?:\s*=\s*(?:"[^"]*"|'[^']*'))?(?=[\s>/])/gi, ''));
   // resources
   const urls = new Set();
   for (const m of html.matchAll(/(?:href|src|srcset)="([^"]*\/resources\/[A-Za-z0-9_-]+\/[^"]*)"/g)) urls.add(m[1].replace(/&amp;/g, '&'));

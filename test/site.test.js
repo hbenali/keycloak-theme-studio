@@ -54,6 +54,8 @@ test('every captured preview page carries a CSP that blocks other hosts and scri
         assert.match(m[1], /default-src 'none'/);
         assert.doesNotMatch(m[1], /script-src|https?:|\*/);
         assert.doesNotMatch(s, /<script\b/i, `${theme}/${loc}/${f}: script left in snapshot`);
+        assert.doesNotMatch(s, /\son[a-z]+\s*=/i, `${theme}/${loc}/${f}: inline handler left in snapshot (blocked, logs console errors)`);
+        assert.doesNotMatch(s, /\sautofocus\b/i, `${theme}/${loc}/${f}: autofocus left in snapshot (blocked in sandbox)`);
         n++;
       }
     }
@@ -69,4 +71,9 @@ test('no file under site/ is ignored by git', async () => {
   let out;
   try { out = execFileSync('git', ['ls-files', '--others', '--ignored', '--exclude-standard', 'site'], { cwd: repo }).toString().trim(); } catch { return; } // not a git checkout (e.g. a source zip)
   assert.equal(out, '', `ignored files under site/:\n${out.split('\n').slice(0, 5).join('\n')}`);
+});
+
+test('snapshot clean-up never touches text: words starting with "on" survive', () => {
+  const s = read('snapshots/keycloak/en/configure-otp.html');
+  assert.match(s, /Install one of the following applications/);
 });

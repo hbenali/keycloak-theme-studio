@@ -6,6 +6,14 @@ Design a Keycloak login theme in your browser, preview it on desktop and mobile,
 
 Everything runs in the browser. Your logo, colours and texts are never uploaded.
 
+## Screenshots
+
+![The studio: settings on the left, desktop and mobile previews on the right](docs/screenshots/studio-desktop.png)
+
+| Night preset, dark | Plum preset, light | Night, mobile |
+|---|---|---|
+| ![Dark theme, sign-in page](docs/screenshots/theme-night-dark.png) | ![Light theme with a gradient background, sign-in page](docs/screenshots/theme-plum-light.png) | ![Dark theme, register page on a phone](docs/screenshots/theme-night-mobile.png) |
+
 ## What it does
 
 - **Real previews.** The pages are captured from a running Keycloak (sign in, error, register, forgot password, new password, one-time code, update profile, terms, sign out, error) in English, French, German, Spanish and Arabic, for both base themes.

@@ -570,7 +570,7 @@ function v2Rules() {
 .pf-v5-c-button.pf-m-control{--pf-v5-c-button--m-control--BackgroundColor:var(--kts-input);--pf-v5-c-button--m-control--Color:var(--kts-text);--pf-v5-c-button--m-control--BorderColor:var(--kts-border);background:var(--kts-input);color:var(--kts-text);border-radius:calc(var(--kts-radius)*.6)}
 .pf-v5-c-check__input:checked{accent-color:var(--kts-primary)}
 a{color:var(--kts-primary)}a:hover{color:var(--kts-primary-hover)}
-.pf-v5-c-login__main-footer-band{background:var(--kts-subtle)}
+.pf-v5-c-login__main-footer-band,.pf-v5-c-login__main-footer-band:last-child{background:var(--kts-subtle);padding-bottom:24px}
 hr{border-color:var(--kts-border)}
 .pf-v5-c-form-control select{font-family:var(--kts-font)}
 `.trim();
@@ -597,7 +597,7 @@ html.login-pf,.login-pf body{font-family:var(--kts-font)}
 .login-pf-page .pf-c-button.pf-m-control{background:var(--kts-input);color:var(--kts-text);border:1px solid var(--kts-border);border-radius:calc(var(--kts-radius)*.6)}
 .login-pf-page .pf-c-button.pf-m-secondary{color:var(--kts-primary);border-color:var(--kts-primary);border-radius:calc(var(--kts-radius)*.6)}
 .login-pf-page a{color:var(--kts-primary)}.login-pf-page a:hover{color:var(--kts-primary-hover)}
-#kc-info-wrapper{background:var(--kts-subtle)!important;color:var(--kts-text)}
+.login-pf-page #kc-info-wrapper{background:var(--kts-subtle)!important;color:var(--kts-text)}
 .login-pf-page hr{border-color:var(--kts-border)}
 #kc-locale button,#kc-locale-dropdown a,#kc-locale-dropdown button{color:var(--kts-muted)}
 #kc-locale ul{background:var(--kts-card)!important}

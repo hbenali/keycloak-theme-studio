@@ -117,3 +117,12 @@ test('v2: the language dropdown stays inside the card content edge', () => {
   assert.match(c, /\.pf-v5-c-login__main-header\{[^}]*column-gap:0/);
   assert.match(c, /\.pf-v5-c-login__main-header-utilities\{[^}]*margin-inline-start:16px/);
 });
+
+test('v2 footer band keeps bottom padding so its text is not flush with the band edge', () => {
+  assert.match(css({ base: 'v2' }), /\.pf-v5-c-login__main-footer-band:last-child\{[^}]*padding-bottom:24px/);
+});
+
+test('the info-wrapper background is scoped to the classic theme (on v2 it paints a clipped box inside the band)', () => {
+  assert.doesNotMatch(css({ base: 'v2' }), /(^|[},\s])#kc-info-wrapper\{/);
+  assert.match(css({ base: 'classic' }), /\.login-pf-page #kc-info-wrapper\{/);
+});
