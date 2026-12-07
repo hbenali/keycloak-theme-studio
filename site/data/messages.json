@@ -1,0 +1,410 @@
+{
+ "ar": {
+  "loginAccountTitle": "تسجيل الدخول إلى حسابك",
+  "usernameOrEmail": "اسم المستخدم أو البريد الإلكتروني",
+  "password": "كلمة المرور",
+  "doLogIn": "تسجيل دخول",
+  "doForgotPassword": "نسيت كلمة المرور؟",
+  "noAccount": "مستخدم جديد؟",
+  "doRegister": "تسجيل جديد",
+  "rememberMe": "تذكرني"
+ },
+ "az": {
+  "loginAccountTitle": "Hesabınıza daxil olun",
+  "usernameOrEmail": "İstifadəçi adı və ya email",
+  "password": "Şifrə",
+  "doLogIn": "Daxil ol",
+  "doForgotPassword": "Şifrəni unutmusunuz?",
+  "noAccount": "Yeni istifadəçi?",
+  "doRegister": "Qeydiyyat",
+  "rememberMe": "Məni xatırla"
+ },
+ "ca": {
+  "loginAccountTitle": "Accediu al vostre compte",
+  "usernameOrEmail": "Usuari o adreça electrònica",
+  "password": "Contrasenya",
+  "doLogIn": "Inicia la sessió",
+  "doForgotPassword": "Heu oblidat la contrasenya?",
+  "noAccount": "Usuari nou?",
+  "doRegister": "Registreu-vos",
+  "rememberMe": "Recorda’m"
+ },
+ "cs": {
+  "loginAccountTitle": "Přihlaste se ke svému účtu",
+  "usernameOrEmail": "Přihlašovací jméno nebo e-mail",
+  "password": "Heslo",
+  "doLogIn": "Přihlásit se",
+  "doForgotPassword": "Zapomenuté heslo?",
+  "noAccount": "Nový uživatel?",
+  "doRegister": "Registrovat se",
+  "rememberMe": "Pamatovat si mě"
+ },
+ "da": {
+  "loginAccountTitle": "Log ind på din konto",
+  "usernameOrEmail": "Brugernavn eller email",
+  "password": "Adgangskode",
+  "doLogIn": "Log ind",
+  "doForgotPassword": "Glemt adgangskode?",
+  "noAccount": "Ny bruger?",
+  "doRegister": "Registrer",
+  "rememberMe": "Husk mig"
+ },
+ "de": {
+  "loginAccountTitle": "Bei Ihrem Konto anmelden",
+  "usernameOrEmail": "Benutzername oder E-Mail",
+  "password": "Passwort",
+  "doLogIn": "Anmelden",
+  "doForgotPassword": "Passwort vergessen?",
+  "noAccount": "Neuer Benutzer?",
+  "doRegister": "Registrieren",
+  "rememberMe": "Angemeldet bleiben"
+ },
+ "el": {
+  "loginAccountTitle": "Είσοδος στον λογαριασμό σας",
+  "usernameOrEmail": "Όνομα χρήστη ή email",
+  "password": "Κωδικός πρόσβασης",
+  "doLogIn": "Είσοδος",
+  "doForgotPassword": "Ξεχάσατε τον κωδικό;",
+  "noAccount": "Νέος χρήστης;",
+  "doRegister": "Εγγραφή",
+  "rememberMe": "Να με θυμάσαι"
+ },
+ "en": {
+  "loginAccountTitle": "Sign in to your account",
+  "usernameOrEmail": "Username or email",
+  "password": "Password",
+  "doLogIn": "Sign In",
+  "doForgotPassword": "Forgot Password?",
+  "noAccount": "New user?",
+  "doRegister": "Register",
+  "rememberMe": "Remember me"
+ },
+ "es": {
+  "loginAccountTitle": "Acceder a tu cuenta",
+  "usernameOrEmail": "Usuario o email",
+  "password": "Contraseña",
+  "doLogIn": "Iniciar sesión",
+  "doForgotPassword": "¿Has olvidado tu contraseña?",
+  "noAccount": "¿Usuario nuevo?",
+  "doRegister": "Registrarse",
+  "rememberMe": "Seguir conectado"
+ },
+ "eu": {
+  "loginAccountTitle": "Saioa hasi zure kontuan",
+  "usernameOrEmail": "Erabiltzaile izena edo eposta",
+  "password": "Pasahitza",
+  "doLogIn": "Hasi saioa",
+  "doForgotPassword": "Pasahitza ahaztu duzu?",
+  "noAccount": "Erabiltzaile berria?",
+  "doRegister": "Erregistratu",
+  "rememberMe": "Gogoratu ni"
+ },
+ "fa": {
+  "loginAccountTitle": "به حساب خود وارد شوید",
+  "usernameOrEmail": "نام کاربری یا پست الکترونیک",
+  "password": "گذرواژه",
+  "doLogIn": "ورود",
+  "doForgotPassword": "گذرواژه خود را فراموش کرده اید؟",
+  "noAccount": "کاربر جدید هستید؟",
+  "doRegister": "ثبت نام",
+  "rememberMe": "مرا به خاطر بسپار"
+ },
+ "fi": {
+  "loginAccountTitle": "Kirjaudu sisään",
+  "usernameOrEmail": "Käyttäjätunnus tai sähköpostiosoite",
+  "password": "Salasana",
+  "doLogIn": "Kirjaudu",
+  "doForgotPassword": "Unohditko salasanan?",
+  "noAccount": "Uusi käyttäjä?",
+  "doRegister": "Rekisteröidy",
+  "rememberMe": "Muista minut"
+ },
+ "fr": {
+  "loginAccountTitle": "Connectez-vous à votre compte",
+  "usernameOrEmail": "Nom d'utilisateur ou courriel",
+  "password": "Mot de passe",
+  "doLogIn": "Connexion",
+  "doForgotPassword": "Mot de passe oublié ?",
+  "noAccount": "Nouvel utilisateur ?",
+  "doRegister": "Enregistrement",
+  "rememberMe": "Se souvenir de moi"
+ },
+ "hr": {
+  "loginAccountTitle": "Prijavite se na svoj račun",
+  "usernameOrEmail": "Korisničko ime ili email",
+  "password": "Lozinka",
+  "doLogIn": "Prijavite se",
+  "doForgotPassword": "Zaboravili ste lozinku?",
+  "noAccount": "Novi korisnik?",
+  "doRegister": "Registrirajte se",
+  "rememberMe": "Zapamti me"
+ },
+ "hu": {
+  "loginAccountTitle": "Jelentkezzen be a fiókjába",
+  "usernameOrEmail": "Felhasználónév vagy email",
+  "password": "Jelszó",
+  "doLogIn": "Belépés",
+  "doForgotPassword": "Elfelejtette a jelszavát?",
+  "noAccount": "Új felhasználó?",
+  "doRegister": "Regisztráció",
+  "rememberMe": "Automatikus bejelentkezés"
+ },
+ "hy": {
+  "loginAccountTitle": "Մուտք գործեք ձեր հաշիվ",
+  "usernameOrEmail": "Օգտանուն կամ էլ. փոստ",
+  "password": "Գաղտնաբառ",
+  "doLogIn": "Մուտք գործել",
+  "doForgotPassword": "Մոռացե՞լ եք գաղտնաբառը",
+  "noAccount": "Նո՞ր օգտատեր եք:",
+  "doRegister": "Գրանցվել",
+  "rememberMe": "Հիշել ինձ"
+ },
+ "id": {
+  "loginAccountTitle": "Masuk ke akun Anda",
+  "usernameOrEmail": "Nama pengguna atau surel",
+  "password": "Kata sandi",
+  "doLogIn": "Masuk",
+  "doForgotPassword": "Lupa Kata Sandi?",
+  "noAccount": "Pengguna baru?",
+  "doRegister": "Daftar",
+  "rememberMe": "Ingat saya"
+ },
+ "it": {
+  "loginAccountTitle": "Accedi",
+  "usernameOrEmail": "Nome utente o email",
+  "password": "Password",
+  "doLogIn": "Accedi",
+  "doForgotPassword": "Password dimenticata?",
+  "noAccount": "Nuovo utente?",
+  "doRegister": "Registrati",
+  "rememberMe": "Ricordami"
+ },
+ "ja": {
+  "loginAccountTitle": "アカウントにサインイン",
+  "usernameOrEmail": "ユーザー名またはメールアドレス",
+  "password": "パスワード",
+  "doLogIn": "サインイン",
+  "doForgotPassword": "パスワードをお忘れですか？",
+  "noAccount": "新規ユーザーですか？",
+  "doRegister": "登録",
+  "rememberMe": "ログイン状態の保存"
+ },
+ "ka": {
+  "loginAccountTitle": "შედით თქვენს ანგარიშში",
+  "usernameOrEmail": "მომხმარებლის სახელი ან ელფოსტა",
+  "password": "პაროლი",
+  "doLogIn": "შესვლა",
+  "doForgotPassword": "დაგავიწყდათ პაროლი?",
+  "noAccount": "ახალი მომხმარებელი ბრძანდებით?",
+  "doRegister": "რეგისტრაცია",
+  "rememberMe": "დამიმახსოვრე"
+ },
+ "kk": {
+  "loginAccountTitle": "Есептік жазбаға кіру",
+  "usernameOrEmail": "Пайдаланушы аты немесе E-mail",
+  "password": "Құпия сөз",
+  "doLogIn": "Кіру",
+  "doForgotPassword": "Құпия сөзді ұмыттыңыз ба?",
+  "noAccount": "Жаңа пайдаланушы?",
+  "doRegister": "Тіркелу",
+  "rememberMe": "Мені есте сақтау"
+ },
+ "ko": {
+  "loginAccountTitle": "계정에 로그인",
+  "usernameOrEmail": "사용자 이름 또는 이메일",
+  "password": "비밀번호",
+  "doLogIn": "로그인",
+  "doForgotPassword": "비밀번호를 잊으셨나요?",
+  "noAccount": "계정이 없으신가요?",
+  "doRegister": "등록",
+  "rememberMe": "로그인 상태 유지"
+ },
+ "ky": {
+  "loginAccountTitle": "Аккаунтуңузга кириңиз",
+  "usernameOrEmail": "Колдонуучу аты же электрондук почта",
+  "password": "Сырсөз",
+  "doLogIn": "Кирүү",
+  "doForgotPassword": "Сырсөздү унуттуңузбу?",
+  "noAccount": "Жаңы колдонуучу?",
+  "doRegister": "Катталуу",
+  "rememberMe": "Эсимде сактоо"
+ },
+ "lt": {
+  "usernameOrEmail": "Naudotojo vardas arba el. pašto adresas",
+  "password": "Slaptažodis",
+  "doLogIn": "Prisijungti",
+  "doForgotPassword": "Pamiršote slaptažodį?",
+  "noAccount": "Dar neturite paskyros?",
+  "doRegister": "Registruotis",
+  "rememberMe": "Prisiminti mane"
+ },
+ "lv": {
+  "loginAccountTitle": "Pieslēgties savam kontam",
+  "usernameOrEmail": "Lietotājvārds vai e-pasts",
+  "password": "Parole",
+  "doLogIn": "Pieslēgties",
+  "doForgotPassword": "Aizmirsāt paroli?",
+  "noAccount": "Jauns lietotājs?",
+  "doRegister": "Reģistrēties",
+  "rememberMe": "Atcerēties mani"
+ },
+ "nl": {
+  "loginAccountTitle": "Inloggen bij uw account",
+  "usernameOrEmail": "Gebruikersnaam of e-mailadres",
+  "password": "Wachtwoord",
+  "doLogIn": "Inloggen",
+  "doForgotPassword": "Wachtwoord vergeten?",
+  "noAccount": "Nieuwe gebruiker?",
+  "doRegister": "Registreren",
+  "rememberMe": "Ingelogd blijven"
+ },
+ "no": {
+  "usernameOrEmail": "Brukernavn eller e-postadresse",
+  "password": "Passord",
+  "doLogIn": "Logg inn",
+  "doForgotPassword": "Glemt passord?",
+  "noAccount": "Ny bruker?",
+  "doRegister": "Registrer deg",
+  "rememberMe": "Husk meg"
+ },
+ "pl": {
+  "loginAccountTitle": "Zaloguj się na swoje konto",
+  "usernameOrEmail": "Nazwa użytkownika lub e-mail",
+  "password": "Hasło",
+  "doLogIn": "Logowanie",
+  "doForgotPassword": "Nie pamiętasz hasła?",
+  "noAccount": "Nie masz konta?",
+  "doRegister": "Rejestracja",
+  "rememberMe": "Zapamiętaj mnie"
+ },
+ "pt": {
+  "loginAccountTitle": "Entrar na sua conta",
+  "usernameOrEmail": "Nome de utilizador ou e-mail",
+  "password": "Palavra-passe",
+  "doLogIn": "Entrar",
+  "doForgotPassword": "Esqueceu-se da sua palavra-passe?",
+  "noAccount": "Novo utilizador?",
+  "doRegister": "Criar conta",
+  "rememberMe": "Lembre-se de mim"
+ },
+ "pt_BR": {
+  "loginAccountTitle": "Entrar na sua conta",
+  "usernameOrEmail": "Nome de usuário ou e-mail",
+  "password": "Senha",
+  "doLogIn": "Entrar",
+  "doForgotPassword": "Esqueceu sua senha?",
+  "noAccount": "Novo usuário?",
+  "doRegister": "Cadastre-se",
+  "rememberMe": "Mantenha-me conectado"
+ },
+ "ro": {
+  "loginAccountTitle": "Conecteazǎ-te la contul tǎu",
+  "usernameOrEmail": "Nume de utilizator sau e-mail",
+  "password": "Parolă",
+  "doLogIn": "Conecteazǎ-te",
+  "doForgotPassword": "Parolǎ uitatǎ?",
+  "noAccount": "Utilizator nou?",
+  "doRegister": "Înregistreazǎ-te",
+  "rememberMe": "Ține-mă minte"
+ },
+ "ru": {
+  "loginAccountTitle": "Вход в учетную запись",
+  "usernameOrEmail": "Имя пользователя или E-mail",
+  "password": "Пароль",
+  "doLogIn": "Вход",
+  "doForgotPassword": "Забыли пароль?",
+  "noAccount": "Новый пользователь?",
+  "doRegister": "Регистрация",
+  "rememberMe": "Запомнить меня"
+ },
+ "sk": {
+  "loginAccountTitle": "Prihláste sa do svojho účtu",
+  "usernameOrEmail": "Prihlasovacie meno alebo e-mail",
+  "password": "Heslo",
+  "doLogIn": "Prihlásenie",
+  "doForgotPassword": "Zabudli ste heslo?",
+  "noAccount": "Nový používateľ?",
+  "doRegister": "Registrácia",
+  "rememberMe": "Zapamätať si ma"
+ },
+ "sl": {
+  "loginAccountTitle": "Prijavite se v svoj račun",
+  "usernameOrEmail": "Uporabniško ime ali e-poštni naslov",
+  "password": "Geslo",
+  "doLogIn": "Prijava",
+  "doForgotPassword": "Pozabljeno geslo?",
+  "noAccount": "Nov uporabnik?",
+  "doRegister": "Registracija",
+  "rememberMe": "Zapomni si me"
+ },
+ "sv": {
+  "loginAccountTitle": "Logga in till ditt konto",
+  "usernameOrEmail": "Användarnamn eller e-post",
+  "password": "Lösenord",
+  "doLogIn": "Logga in",
+  "doForgotPassword": "Glömt lösenord?",
+  "noAccount": "Ny användare?",
+  "doRegister": "Registrera",
+  "rememberMe": "Kom ihåg mig"
+ },
+ "th": {
+  "loginAccountTitle": "เข้าสู่ระบบด้วยบัญชีของคุณ",
+  "usernameOrEmail": "ชื่อผู้ใช้งานหรืออีเมล",
+  "password": "รหัสผ่าน",
+  "doLogIn": "เข้าสู่ระบบ",
+  "doForgotPassword": "ลืมรหัสผ่าน?",
+  "noAccount": "ผู้ใช้งานใหม่?",
+  "doRegister": "ลงทะเบียน",
+  "rememberMe": "จดจำฉันไว้"
+ },
+ "tr": {
+  "loginAccountTitle": "Hesabınıza giriş yapın",
+  "usernameOrEmail": "Kullanıcı adı veya E-Posta",
+  "password": "Şifre",
+  "doLogIn": "Giriş Yap",
+  "doForgotPassword": "Parolanızı mı unuttunuz?",
+  "noAccount": "Yeni kullanıcı?",
+  "doRegister": "Kayıt ol",
+  "rememberMe": "Beni Hatırla"
+ },
+ "uk": {
+  "loginAccountTitle": "Увійдіть у свій обліковий запис",
+  "usernameOrEmail": "Ім’я користувача або електронна пошта",
+  "password": "Пароль",
+  "doLogIn": "Увійти",
+  "doForgotPassword": "Забули пароль?",
+  "noAccount": "Новий користувач?",
+  "doRegister": "Зареєструватися",
+  "rememberMe": "Запам’ятати мене"
+ },
+ "vi": {
+  "loginAccountTitle": "Đăng nhập vào tài khoản của bạn",
+  "usernameOrEmail": "Tên người dùng hoặc email",
+  "password": "Mật khẩu",
+  "doLogIn": "Đăng nhập",
+  "doForgotPassword": "Quên mật khẩu?",
+  "noAccount": "Người dùng mới?",
+  "doRegister": "Đăng ký",
+  "rememberMe": "Ghi nhớ tôi"
+ },
+ "zh_Hans": {
+  "loginAccountTitle": "登录到您的账户",
+  "usernameOrEmail": "用户名 或 电子邮箱地址",
+  "password": "密码",
+  "doLogIn": "登录",
+  "doForgotPassword": "忘记密码?",
+  "noAccount": "新用户?",
+  "doRegister": "注册",
+  "rememberMe": "记住我"
+ },
+ "zh_Hant": {
+  "loginAccountTitle": "登入您的帳號",
+  "usernameOrEmail": "使用者名稱或電子郵件",
+  "password": "密碼",
+  "doLogIn": "登入",
+  "doForgotPassword": "忘記密碼？",
+  "noAccount": "新使用者？",
+  "doRegister": "註冊",
+  "rememberMe": "記住我"
+ }
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html class="login-pf" lang="fr" dir="ltr">
+
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'">
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+            <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Se connecter à Acme</title>
+        <link rel="icon" href="../res/login/keycloak/img/favicon.ico" />
+        <link href="../res/common/keycloak/vendor/patternfly-v4/patternfly.min.css" rel="stylesheet" />
+        <link href="../res/common/keycloak/vendor/patternfly-v3/css/patternfly.min.css" rel="stylesheet" />
+        <link href="../res/common/keycloak/vendor/patternfly-v3/css/patternfly-additions.min.css" rel="stylesheet" />
+        <link href="../res/common/keycloak/lib/pficon/pficon.css" rel="stylesheet" />
+        <link href="../res/login/keycloak/css/login.css" rel="stylesheet" />
+    
+    
+    
+    
+        
+</head>
+
+<body class="" data-page-id="login-login-config-totp">
+<div class="login-pf-page">
+    <div id="kc-header" class="login-pf-page-header">
+        <div id="kc-header-wrapper"
+             class="">Acme</div>
+    </div>
+    <div class="card-pf">
+        <header class="login-pf-header">
+                <div class="pf-c-dropdown" id="kc-locale">
+                    <div id="kc-locale-wrapper" class="">
+                        <div id="kc-locale-dropdown" class="menu-button-links ">
+                            <button tabindex="1" id="kc-current-locale-link" aria-label="languages" aria-haspopup="true" aria-expanded="false" aria-controls="language-switch1">Français</button>
+                            <ul role="menu" tabindex="-1" aria-labelledby="kc-current-locale-link" aria-activedescendant="" id="language-switch1" class="pf-c-dropdown__menu pf-m-align-right">
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-1" class="pf-c-dropdown__menu-item" href="#">Allemand (Deutsch)</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-2" class="pf-c-dropdown__menu-item" href="#">Anglais (English)</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-3" class="pf-c-dropdown__menu-item" href="#">Arabe (العربية)</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-4" class="pf-c-dropdown__menu-item" href="#">Espagnol (Español)</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-5" class="pf-c-dropdown__menu-item" href="#">Français</a>
+                                    </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <h1 id="kc-page-title">
+        Configuration de l&#39;authentification par mobile
+</h1>
+      </header>
+      <div id="kc-content">
+        <div id="kc-content-wrapper">
+
+              <div class="alert-warning pf-c-alert pf-m-inline pf-m-warning">
+                  <div class="pf-c-alert__icon">
+                      
+                      <span class="fa fa-fw fa-exclamation-triangle"></span>
+                      
+                      
+                  </div>
+                      <span class="pf-c-alert__title kc-feedback-text">Vous devez configurer l&#39;authentification par mobile pour activer votre compte.</span>
+              </div>
+
+
+        <ol id="kc-totp-settings">
+            <li>
+                <p>Installez une des applications suivantes sur votre mobile :</p>
+
+                <ul id="kc-totp-supported-apps">
+                        <li>Microsoft Authenticator</li>
+                        <li>Google Authenticator</li>
+                        <li>FreeOTP</li>
+                </ul>
+            </li>
+
+                <li>
+                    <p>Ouvrez l&#39;application et scannez le code-barres :</p>
+                    <img id="kc-totp-secret-qr-code" src="data:image/png;base64, iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACnUlEQVR4Xu2YMY6DQAxFjaag5AjcJFxsJJByMXKTOQIlRRTv/x4ggZW22cIu4mJE5iWS8fjbnoj+aU+57pzty687Z/vy687ZyBcRaZZR12bJsg6qRRoA2BiDj6oP4/iI5a7t3D17AyF4lha84Evw+Sa5l2HBwneKw4VPSfXV4SUE/sfieGoR0LLeukmU8Y3D7fylh9d3lUFx9K/f+eHITT+5R5A/lqu+/PhureqEzU7VFrMIHFmJgnMvkM5IaauucL1wicEh7Vc39cjPVHTGK2xvEoSjIOL8UzFVrze6PiA1KacQ3PxHVbRdZirrD5KA4Y7AEcuq78N1odJRiTQEp/8068rITxw9i+QpPzw5zh9ZORaTTsv+gt989D9vzvo4sP/NkhTzDfofPqKI7+/nzXHqDTbQWpRDBCadoXZqjcGFU6F5nW3+Kqg/6M9HfjhzPLc8fzh8p6oTRcTX2fPDmyunmmcdwlabDznEhuF1YEisOpj6kQRqkw4TIwaXOlUjqggy64/NN+2nvlw5Ss9DaVSSCJOUT0d8vXmVtuJLk1A1FbX8RQg+Kgd+thbsPCjtWn+O+Dpzq9XZnoROs9NMzNkYnAVxRlx59KxEmeNEKm/9e3OttQZTAysRlYSlKj0Cp1Ywv7Lr1dSk67/6oyNPvJqkOn/VItmoFaEaX2/OXevKM2/t5CYimySCcOYAr06JU/WT/Q8z9x5fb86ujLhakeT8lZiuwp5T/ffmZtzg1UlZxHlT0ff5O3NDOH8UyX2IoMjf909vPtr/l4Wu8+iZrtg76qM7z6blYoj3px7+w0JxDKwojWmbZBFpZmo4vs2HuKSYkoLwev7b/NUsdvS5iigEp37g+qbq/Wry/v/Dmf9lX37dOduXX3fO9m/+AwMnbLBKs/+ZAAAAAElFTkSuQmCC" alt="Figure: Barcode"><br/>
+                    <p><a href="#" id="mode-manual">Impossible de scanner ?</a></p>
+                </li>
+            <li>
+                <p>Entrez le code à usage unique fourni par l&#39;application et cliquez sur Soumettre pour terminer.</p>
+                <p>Renseignez un nom d&#39;appareil pour vous aider à gérer vos appareils OTP.</p>
+            </li>
+        </ol>
+
+        <form action="#" class="form-horizontal" id="kc-totp-settings-form" method="post">
+            <div class="form-group">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                    <label for="totp" class="pf-c-form__label pf-c-form__label-text">Code à usage unique</label> <span class="required">*</span>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                    <input type="text" id="totp" name="totp" autocomplete="one-time-code" class="pf-c-form-control"
+                           aria-invalid=""
+                           inputmode="numeric"
+                           dir="ltr"
+                    />
+
+
+                </div>
+                <input type="hidden" id="totpSecret" name="totpSecret" value="nICu6z2IJf4DUTjVOHtW" />
+                
+            </div>
+
+            <div class="form-group">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                    <label for="userLabel" class="pf-c-form__label pf-c-form__label-text">Nom d&#39;appareil</label> 
+                </div>
+
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                    <input type="text" class="pf-c-form-control" id="userLabel" name="userLabel" autocomplete="off"
+                           aria-invalid="" dir="ltr"
+                    />
+
+                </div>
+            </div>
+
+            <div class="form-group">
+    <div id="kc-form-options" class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+        <div class="">
+            <div class="checkbox">
+                <label>
+                    <input type="checkbox" id="logout-sessions" name="logout-sessions" value="on">
+                    Se déconnecter des autres appareils
+                </label>
+            </div>
+        </div>
+    </div>
+
+                <div id="kc-form-buttons" class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                        <input type="submit"
+                               class="pf-c-button pf-m-primary pf-m-block btn-lg"
+                               id="saveTOTPBtn" value="Soumettre"
+                        />
+                </div>
+            </div>
+        </form>
+
+
+
+
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html class="login-pf" lang="ar" dir="rtl">
+
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'">
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="color-scheme" content="light dark">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>تسجيل الدخول إلى Acme</title>
+        <link rel="icon" href="../res/login/keycloak.v2/img/favicon.ico" />
+        <link href="../res/common/keycloak/vendor/patternfly-v5/patternfly.min.css" rel="stylesheet" />
+        <link href="../res/common/keycloak/vendor/patternfly-v5/patternfly-addons.css" rel="stylesheet" />
+        <link href="../res/login/keycloak.v2/css/styles.css" rel="stylesheet" />
+    
+      
+    
+    
+    
+        
+    
+</head>
+
+<body id="keycloak-bg" class="" data-page-id="login-login-config-totp">
+<div class="pf-v5-c-login">
+  <div class="pf-v5-c-login__container">
+    <header id="kc-header" class="pf-v5-c-login__header">
+      <div id="kc-header-wrapper"
+              class="pf-v5-c-brand">Acme</div>
+    </header>
+    <main class="pf-v5-c-login__main">
+      <div class="pf-v5-c-login__main-header">
+        <h1 class="pf-v5-c-title pf-m-3xl" id="kc-page-title"><!-- template: login-config-totp.ftl -->
+
+        إعداد تطبيق هاتف مصادق
+</h1>
+        <div class="pf-v5-c-login__main-header-utilities">
+          <div class="pf-v5-c-form-control">
+            <select
+              aria-label="languages"
+              id="login-select-toggle"
+              onchange="if (this.value) window.location.href=this.value"
+            >
+                <option
+                  value=""
+                  
+                >
+                  الألمانية (Deutsch)
+                </option>
+                <option
+                  value=""
+                  
+                >
+                  الإسبانية (Español)
+                </option>
+                <option
+                  value=""
+                  
+                >
+                  الإنجليزية (English)
+                </option>
+                <option
+                  value=""
+                  selected
+                >
+                  العربية
+                </option>
+                <option
+                  value=""
+                  
+                >
+                  الفرنسية (Français)
+                </option>
+            </select>
+            <span class="pf-v5-c-form-control__utilities">
+              <span class="pf-v5-c-form-control__toggle-icon">
+                <svg
+                  class="pf-v5-svg"
+                  viewBox="0 0 320 512"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  role="img"
+                  width="1em"
+                  height="1em"
+                >
+                  <path
+                    d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"
+                  >
+                  </path>
+                </svg>
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="pf-v5-c-login__main-body">
+
+            <div class="pf-v5-c-alert pf-m-inline pf-v5-u-mb-md pf-m-warning">
+                <div class="pf-v5-c-alert__icon">
+                    
+                    <span class="fa fa-fw fa-exclamation-triangle"></span>
+                    
+                    
+                </div>
+                <span class="pf-v5-c-alert__title kc-feedback-text">تحتاج إلى إعداد المصادقة بالهاتف الذكي لتفعيل حسابك.</span>
+            </div>
+
+<!-- template: login-config-totp.ftl -->
+
+        <ol id="kc-totp-settings" class="pf-v5-c-list pf-v5-u-mb-md">
+            <li>
+                <p>قم بتثبيت إحدى التطبيقات التالية على هاتفك المتنقل:</p>
+
+                <ul id="kc-totp-supported-apps">
+                        <li>Microsoft Authenticator</li>
+                        <li>Google Authenticator</li>
+                        <li>FreeOTP</li>
+                </ul>
+            </li>
+
+                <li>
+                    <p>افتح التطبيق ثم امسح رمز الاستجابة السريعة:</p>
+  <div class="kc-qr-code pf-v5-u-display-flex pf-v5-u-flex-direction-column pf-v5-u-align-items-center pf-v5-u-my-sm">
+      <img id="kc-totp-secret-qr-code" src="data:image/png;base64, iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAAClklEQVR4Xu2YP46zQAzFHVFMmSPMTeBiSCBxseQmcwRKilW873kmBCi22cIuMtL3ifi3SMZ/ng2if54fuVrO58uvlvP58qvlfMhXEbnpovqSMSfVOcMw4p9MMfik+lw7Ta/7T05P2NJzHbOBEHyUZlUtdD0rudwi8bUr5j+R2FUsrrOkh1iQleG++u/JLf+StwE/N1Rq4T3X+nDk7B8YrCr3/w7948zrwdVznYoMfBwLcrO6c/iP1I/g6J9N7nMN8tbfo/BMV4FEsvSIaoJSSvrk35uLPsDAO4XrWiz/vCcEV2gNY4nUw/8BNuqP7PF15zjUb9anJj6OSQ/LIQafMxLe5p8+6pMc8u/NOZop3Zb/Kj3wv7ASYvDma3rA/42rTWrjMAqn1fictxvyb6V58N+Zo7+R/4ImZ32inVAOkk/648onSuNIq20NHfWnKxjXzX9vzvzz0H+b1LjGkAnDhfuX1tBiNHP+IbRWExG4UnCILP/UH1ZqFckIvGrNUhKjakqe2FO4R2PwlvC6f6Gr3/P57b87t/yX+v7EJ7FxbUUQg2cIIqqyh+qAz3XJtk0sBIdgy31RsfnHnNumc+xvXz5Cv7lwDVQdU0p20jZ84u/L4Suqsupj4s+W//35nLn1MuLb1/3LIo0l51Afzpyqs1CwmX/8pPRYO4XhalsD96+hytGCdfbgvys3VbT4YtLcYENoORM/88WV28Ef8SW5qo61zp5/bw79wSyWT3z5Ooom520h+FTf76rqoImq7TC/nTnnX/s+SJFc+JHGvom0+IbgU9tfe+gPQ1u2g/4E4KY6CzYxPomy3Q/648snfr/E+5PtX0IR5+NYu4fg1j/2EO3Kgrx///Dmf50vv1rO58uvlvP5N/8F3YCOGxSPzbwAAAAASUVORK5CYII=" alt="افتح التطبيق ثم امسح رمز الاستجابة السريعة:">
+                        <a href="#" id="mode-manual">غير قادر على المسح؟</a>
+  </div>
+                </li>
+            <li>
+                <p>أدخل رمز التحقق ذات الاستخدام الواحد والصادر من التطبيق ثم انقر على زر الحفظ لإتمام الإعداد.</p>
+                <p>ضع اسمًا للجهاز حتى يسهل عليك إدارة أجهزة المصادقة.</p>
+            </li>
+        </ol>
+
+        <form action="#" class="pf-v5-c-form pf-v5-u-w-100" id="kc-totp-settings-form" method="post" novalidate="novalidate">
+            <div class="pf-v5-c-form__group">
+                <div class="pf-v5-c-form__label">
+                    <label class="pf-v5-c-form__label" for="form-vertical-name">
+                        <span class="pf-v5-c-form__label-text">رمز لمرة واحدة</span>&nbsp;<span class="pf-v5-c-form__label-required" aria-hidden="true">&#42;</span>
+                    </label>
+                </div>
+                <div class="pf-v5-c-form-control ">
+                    <input type="text" required id="totp" name="totp" autocomplete="one-time-code"
+                           aria-invalid=""
+                           inputmode="numeric"
+                    />
+
+                </div>
+                <input type="hidden" id="totpSecret" name="totpSecret" value="QwrmnvIyPfAvSpLpEh7i" />
+                
+            </div>
+            <div class="pf-v5-c-form__group">
+                <div class="pf-v5-c-form__label">
+                    <label class="pf-v5-c-form__label" for="form-vertical-name">
+                        <span class="pf-v5-c-form__label-text">اسم الجهاز</span>
+                    </label>
+                </div>
+
+                <div class="pf-v5-c-form-control ">
+                    <input type="text" id="userLabel" name="userLabel" autocomplete="off"
+                           aria-invalid=""
+                    />
+
+                </div>
+            </div>
+
+            <div class="pf-v5-c-form__group">
+    <div id="kc-form-options" class="">
+        <div class=""> 
+  <div class="pf-v5-c-check">
+    <label for="logout-sessions" class="pf-v5-c-check">
+      <input
+        class="pf-v5-c-check__input"
+        type="checkbox"
+        id="logout-sessions"
+        name="logout-sessions"
+        
+      />
+      <span class="pf-v5-c-check__label">تسجيل الخروج من الأجهزة الأخرى</span>
+    </label>
+  </div>
+        </div>
+    </div>
+            </div>
+
+  <div class="pf-v5-c-form__group">
+    <div class="pf-v5-c-form__actions pf-v5-u-pt-xs pf-v5-u-flex-wrap">
+  <button class="pf-v5-c-button pf-m-primary pf-m-block" name="" id="saveTOTPBtn"
+          type="submit" >
+  إرسال
+  </button>
+    </div>
+  </div>
+        </form>
+
+
+
+          <div class="pf-v5-c-login__main-footer">
+<!-- template: login-config-totp.ftl -->
+
+
+          </div>
+      </div>
+
+        <div class="pf-v5-c-login__main-footer">
+        </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

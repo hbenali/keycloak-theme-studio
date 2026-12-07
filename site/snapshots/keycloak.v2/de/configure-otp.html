@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html class="login-pf" lang="de" dir="ltr">
+
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'">
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="color-scheme" content="light dark">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Anmeldung bei Acme</title>
+        <link rel="icon" href="../res/login/keycloak.v2/img/favicon.ico" />
+        <link href="../res/common/keycloak/vendor/patternfly-v5/patternfly.min.css" rel="stylesheet" />
+        <link href="../res/common/keycloak/vendor/patternfly-v5/patternfly-addons.css" rel="stylesheet" />
+        <link href="../res/login/keycloak.v2/css/styles.css" rel="stylesheet" />
+    
+      
+    
+    
+    
+        
+    
+</head>
+
+<body id="keycloak-bg" class="" data-page-id="login-login-config-totp">
+<div class="pf-v5-c-login">
+  <div class="pf-v5-c-login__container">
+    <header id="kc-header" class="pf-v5-c-login__header">
+      <div id="kc-header-wrapper"
+              class="pf-v5-c-brand">Acme</div>
+    </header>
+    <main class="pf-v5-c-login__main">
+      <div class="pf-v5-c-login__main-header">
+        <h1 class="pf-v5-c-title pf-m-3xl" id="kc-page-title"><!-- template: login-config-totp.ftl -->
+
+        Mehrfachauthentifizierung konfigurieren
+</h1>
+        <div class="pf-v5-c-login__main-header-utilities">
+          <div class="pf-v5-c-form-control">
+            <select
+              aria-label="languages"
+              id="login-select-toggle"
+              onchange="if (this.value) window.location.href=this.value"
+            >
+                <option
+                  value=""
+                  
+                >
+                  Arabisch (العربية)
+                </option>
+                <option
+                  value=""
+                  selected
+                >
+                  Deutsch
+                </option>
+                <option
+                  value=""
+                  
+                >
+                  Englisch (English)
+                </option>
+                <option
+                  value=""
+                  
+                >
+                  Französisch (Français)
+                </option>
+                <option
+                  value=""
+                  
+                >
+                  Spanisch (Español)
+                </option>
+            </select>
+            <span class="pf-v5-c-form-control__utilities">
+              <span class="pf-v5-c-form-control__toggle-icon">
+                <svg
+                  class="pf-v5-svg"
+                  viewBox="0 0 320 512"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  role="img"
+                  width="1em"
+                  height="1em"
+                >
+                  <path
+                    d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"
+                  >
+                  </path>
+                </svg>
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="pf-v5-c-login__main-body">
+
+            <div class="pf-v5-c-alert pf-m-inline pf-v5-u-mb-md pf-m-warning">
+                <div class="pf-v5-c-alert__icon">
+                    
+                    <span class="fa fa-fw fa-exclamation-triangle"></span>
+                    
+                    
+                </div>
+                <span class="pf-v5-c-alert__title kc-feedback-text">Sie müssen eine Mehrfachauthentifizierung einrichten, um das Benutzerkonto zu aktivieren.</span>
+            </div>
+
+<!-- template: login-config-totp.ftl -->
+
+        <ol id="kc-totp-settings" class="pf-v5-c-list pf-v5-u-mb-md">
+            <li>
+                <p>Installieren Sie eine der folgenden Applikationen auf Ihrem Smartphone:</p>
+
+                <ul id="kc-totp-supported-apps">
+                        <li>Microsoft Authenticator</li>
+                        <li>Google Authenticator</li>
+                        <li>FreeOTP</li>
+                </ul>
+            </li>
+
+                <li>
+                    <p>Öffnen Sie die Applikation und scannen Sie den QR-Code:</p>
+  <div class="kc-qr-code pf-v5-u-display-flex pf-v5-u-flex-direction-column pf-v5-u-align-items-center pf-v5-u-my-sm">
+      <img id="kc-totp-secret-qr-code" src="data:image/png;base64, iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACkklEQVR4Xu2YPY7CMBBGJ6JIyRF8E7hYJCLtxZab5AiUKSJmvzcOELLSNlt4ClwY8DPSeP5t8z/HYvuV9/Hh+5X38eH7lfcBv5lZdxvMzppms8tknYDGJQe/uF811dXudvD++7iUACn4YD3crz4WO/tSOEnRzkzcit/t4H4/LlKy5M/FfcT+h0l8NEe/eXjYP0Rf9csh9v7RkNf4KVLyZvoVX814HUvp3b8mOx3dzY6P1QRcqlVoy/4gmd49khBTDq6seFZos3Pyb+lVJxk3+m/M0WrHZDaU+YToZ7lm//DP1lzyK/XoEIGMb9jfTq/zNeUSXfFthtRVdPnnl8+4QwauVTbhpIup9I146sb+7bmiRlrtCR1KM2vb+teYazJUq00HnzmElBzlMAenoVmztjZd9QfxKDf8NQEPryQJodWz3FX5R/V54x9NufuE6afobxTkB7YbTVgarvy9ho44rkk4ZeH66HHNiG/pl/qn/BMgA/eQ2gpeqfytQ0R/0z/jqzUnf0uhcxec+tJVn83Bb4guXruGKIIg/fQcXKY3RU0UZCcTcRPwbX5sy0P+unNCaMJ9jHSZgkurih+jq9GtJOqfrivTK/5b84Ws7ZFwpsg/TDXSM3BKC68K88M1EX1b/1rz1TUtLilSssW3l3805h4L8sq7snbP+4LSkTwhESfXrP0XThryP/XbmtP6K/+oCWMTmVz2t8iUKXgMFiJr3/UFT6VnzMFB3D97+q/qnwT56/7Zml+oKgjM+2A0OZ1+xnFS8KHGciDip0j+Vd1puMet5ML7IJtUrp/xnYOP9IfG06XaRdJRHh72t8ImTB/9zVCDKAUnfphosnteWsP0r/ePxvyv8eH7lffx4fuV9/Fv/gMbRDi3Z62E0gAAAABJRU5ErkJggg==" alt="Öffnen Sie die Applikation und scannen Sie den QR-Code:">
+                        <a href="#" id="mode-manual">Sie können den QR-Code nicht scannen?</a>
+  </div>
+                </li>
+            <li>
+                <p>Geben Sie den von der Applikation generierten One-time Code ein und klicken Sie auf Absenden.</p>
+                <p>Geben Sie einen Gerätenamen an, um die Verwaltung Ihrer OTP-Geräte zu erleichtern.</p>
+            </li>
+        </ol>
+
+        <form action="#" class="pf-v5-c-form pf-v5-u-w-100" id="kc-totp-settings-form" method="post" novalidate="novalidate">
+            <div class="pf-v5-c-form__group">
+                <div class="pf-v5-c-form__label">
+                    <label class="pf-v5-c-form__label" for="form-vertical-name">
+                        <span class="pf-v5-c-form__label-text">Einmalcode</span>&nbsp;<span class="pf-v5-c-form__label-required" aria-hidden="true">&#42;</span>
+                    </label>
+                </div>
+                <div class="pf-v5-c-form-control ">
+                    <input type="text" required id="totp" name="totp" autocomplete="one-time-code"
+                           aria-invalid=""
+                           inputmode="numeric"
+                    />
+
+                </div>
+                <input type="hidden" id="totpSecret" name="totpSecret" value="rxJkqCBMGSLQzySykOCf" />
+                
+            </div>
+            <div class="pf-v5-c-form__group">
+                <div class="pf-v5-c-form__label">
+                    <label class="pf-v5-c-form__label" for="form-vertical-name">
+                        <span class="pf-v5-c-form__label-text">Gerätename</span>
+                    </label>
+                </div>
+
+                <div class="pf-v5-c-form-control ">
+                    <input type="text" id="userLabel" name="userLabel" autocomplete="off"
+                           aria-invalid=""
+                    />
+
+                </div>
+            </div>
+
+            <div class="pf-v5-c-form__group">
+    <div id="kc-form-options" class="">
+        <div class=""> 
+  <div class="pf-v5-c-check">
+    <label for="logout-sessions" class="pf-v5-c-check">
+      <input
+        class="pf-v5-c-check__input"
+        type="checkbox"
+        id="logout-sessions"
+        name="logout-sessions"
+        
+      />
+      <span class="pf-v5-c-check__label">Von anderen Geräten abmelden</span>
+    </label>
+  </div>
+        </div>
+    </div>
+            </div>
+
+  <div class="pf-v5-c-form__group">
+    <div class="pf-v5-c-form__actions pf-v5-u-pt-xs pf-v5-u-flex-wrap">
+  <button class="pf-v5-c-button pf-m-primary pf-m-block" name="" id="saveTOTPBtn"
+          type="submit" >
+  Absenden
+  </button>
+    </div>
+  </div>
+        </form>
+
+
+
+          <div class="pf-v5-c-login__main-footer">
+<!-- template: login-config-totp.ftl -->
+
+
+          </div>
+      </div>
+
+        <div class="pf-v5-c-login__main-footer">
+        </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

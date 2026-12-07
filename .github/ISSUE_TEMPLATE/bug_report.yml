@@ -1,0 +1,68 @@
+name: Bug report
+description: Something doesn't work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please check the [Troubleshooting page](https://github.com/hbenali/keycloak-theme-studio/wiki/Troubleshooting) first.
+
+        **Security problem?** Don't file it here, see [SECURITY.md](https://github.com/hbenali/keycloak-theme-studio/security/policy).
+  - type: input
+    id: kc
+    attributes:
+      label: Keycloak version
+      description: The version you install the theme on, or "preview only" if the problem is in the studio itself.
+      placeholder: "26.8.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: base
+    attributes:
+      label: Base theme
+      options:
+        - keycloak.v2 (PatternFly 5)
+        - keycloak (classic)
+        - Not applicable
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Browser and OS
+      description: For example "Firefox 140, Fedora 44".
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Saved design (optional)
+      description: The JSON from "Save design" shows the settings that reproduce it. Remove anything private (it includes embedded images).
+      render: json
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Browser console and Keycloak log
+      description: Error messages and logs that show the problem. Remove private data.
+      render: text
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: "Anything else that helps: environment, screenshots, a minimal reproduction."
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I read the Troubleshooting page and searched existing issues.
+          required: true
+        - label: I removed passwords, tokens and private data from everything above.
+          required: true

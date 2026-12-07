@@ -1,0 +1,10 @@
+# Default owner: requested for review on every pull request.
+*                    @hbenali
+
+# Security-sensitive paths: workflows, the generator that handles untrusted input, and the page's CSP
+/.github/            @hbenali
+/SECURITY.md         @hbenali
+/site/js/theme.js    @hbenali
+/site/js/zip.js      @hbenali
+/site/index.html     @hbenali
+/scripts/            @hbenali

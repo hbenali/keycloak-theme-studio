@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<title>Keycloak Theme Studio: design, preview and install a login theme</title>
+<meta name="description" content="Design a Keycloak login theme in the browser, preview it on desktop and mobile with Keycloak's real pages, then download it and install it. Nothing leaves your machine.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="studio.css">
+<script src="js/boot.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#studio" aria-label="Keycloak Theme Studio">
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="2" y="3" width="21" height="15" rx="2.5"/><rect x="17" y="12" width="11" height="17" rx="2.5" class="phone"/></svg>
+    <span>Theme Studio</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#studio" data-view="studio">Studio</a>
+    <a href="#install" data-view="install">Install</a>
+    <a href="#versions" data-view="versions">Versions</a>
+    <a href="https://github.com/hbenali/keycloak-theme-studio" rel="noopener">GitHub</a>
+  </nav>
+  <label class="lang"><span class="visually-hidden">Language</span><select id="lang"><option value="en">English</option><option value="fr">Français</option></select></label>
+  <button type="button" id="scheme" class="icon-btn" aria-label="Switch between light and dark interface"></button>
+</header>
+
+<main id="main">
+
+<!-- ================================================================ STUDIO -->
+<section id="view-studio" class="view" aria-label="Studio">
+  <div class="studio">
+    <aside class="rail" aria-label="Theme settings">
+      <div class="rail-head">
+        <label class="field inline">
+          <span>Keycloak</span>
+          <select id="target" data-bind="target"></select>
+        </label>
+        <div class="presets" role="group" aria-label="Starting points" id="presets"></div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Settings groups">
+        <button role="tab" id="tab-brand" aria-controls="panel-brand" aria-selected="true">Brand</button>
+        <button role="tab" id="tab-color" aria-controls="panel-color" aria-selected="false" tabindex="-1">Colour</button>
+        <button role="tab" id="tab-shape" aria-controls="panel-shape" aria-selected="false" tabindex="-1">Shape</button>
+        <button role="tab" id="tab-place" aria-controls="panel-place" aria-selected="false" tabindex="-1">Layout</button>
+        <button role="tab" id="tab-text" aria-controls="panel-text" aria-selected="false" tabindex="-1">Words</button>
+        <button role="tab" id="tab-code" aria-controls="panel-code" aria-selected="false" tabindex="-1">Code</button>
+      </div>
+
+      <div class="panels">
+        <div role="tabpanel" id="panel-brand" aria-labelledby="tab-brand">
+          <div class="field drop" data-drop="logo">
+            <span class="label">Logo</span>
+            <div class="upload">
+              <img id="logo-thumb" alt="" hidden>
+              <label class="btn small" for="logo-file">Choose image</label>
+              <input type="file" id="logo-file" accept="image/png,image/jpeg,image/webp,image/gif" class="visually-hidden">
+              <button type="button" class="btn small ghost" id="logo-clear" hidden>Remove</button>
+            </div>
+            <small>PNG, JPEG or WebP. Drop a file here or choose one. It replaces the realm name above the card.</small>
+          </div>
+          <div class="field drop" data-drop="logoDark" id="logo-dark-field" hidden>
+            <span class="label">Logo for dark mode</span>
+            <div class="upload">
+              <img id="logo-dark-thumb" alt="" hidden>
+              <label class="btn small" for="logo-dark-file">Choose image</label>
+              <input type="file" id="logo-dark-file" accept="image/png,image/jpeg,image/webp,image/gif" class="visually-hidden">
+              <button type="button" class="btn small ghost" id="logo-dark-clear" hidden>Remove</button>
+            </div>
+            <small>Optional. Shown with the dark palette; without it the main logo is used.</small>
+          </div>
+          <div class="field drop" data-drop="favicon">
+            <span class="label">Browser tab icon</span>
+            <div class="upload">
+              <img id="favicon-thumb" alt="" hidden>
+              <label class="btn small" for="favicon-file">Choose image</label>
+              <input type="file" id="favicon-file" accept="image/png,image/x-icon,image/vnd.microsoft.icon" class="visually-hidden">
+              <button type="button" class="btn small ghost" id="favicon-clear" hidden>Remove</button>
+            </div>
+            <small>A square PNG, 64 pixels or more. It is resized for you.</small>
+          </div>
+          <label class="field"><span class="label">Logo height <output data-out="logo.height"></output></span><input type="range" min="24" max="160" step="2" data-bind="logo.height"></label>
+          <label class="check"><input type="checkbox" data-bind="showBrandText"><span>Show the realm name when there is no logo</span></label>
+          <label class="check"><input type="checkbox" data-bind="hideLocale"><span>Hide the language selector</span></label>
+          <label class="field"><span class="label">Realm name in the preview</span><input type="text" id="realm-name" maxlength="40" value="Acme" autocomplete="off"><small>Only changes the preview. Keycloak shows the realm's own display name.</small></label>
+          <hr>
+          <fieldset class="field">
+            <legend class="label">Base theme</legend>
+            <label class="radio"><input type="radio" name="base" value="v2" data-bind="base"><span><b>keycloak.v2</b> PatternFly 5, Keycloak 24 and later</span></label>
+            <label class="radio"><input type="radio" name="base" value="classic" data-bind="base"><span><b>keycloak</b> classic, every Keycloak version</span></label>
+          </fieldset>
+          <label class="field"><span class="label">Theme name</span><input type="text" data-bind="name" maxlength="40" pattern="[a-z][a-z0-9\-]{1,39}" spellcheck="false" autocomplete="off"><small>The folder name and what you pick in the Admin Console. Lowercase letters, digits and dashes.</small></label>
+        </div>
+
+        <div role="tabpanel" id="panel-color" aria-labelledby="tab-color" hidden>
+          <fieldset class="field">
+            <legend class="label">Colour scheme</legend>
+            <label class="radio"><input type="radio" name="colorMode" value="auto" data-bind="colorMode"><span>Follow the visitor's system</span></label>
+            <label class="radio"><input type="radio" name="colorMode" value="light" data-bind="colorMode"><span>Always light</span></label>
+            <label class="radio"><input type="radio" name="colorMode" value="dark" data-bind="colorMode"><span>Always dark</span></label>
+          </fieldset>
+          <div id="switcher-box">
+            <label class="check"><input type="checkbox" data-bind="switcher.enabled"><span>Give visitors a light/dark switch</span></label>
+            <label class="field" id="corner-field"><span class="label">Switch position</span><select data-bind="switcher.corner"><option value="top-end">Top, end</option><option value="top-start">Top, start</option><option value="bottom-end">Bottom, end</option><option value="bottom-start">Bottom, start</option></select><small>Follows the system until a visitor clicks it, then remembers their choice.</small></label>
+          </div>
+          <div id="palettes"></div>
+          <hr>
+          <fieldset class="field">
+            <legend class="label">Page background</legend>
+            <label class="radio"><input type="radio" name="bgtype" value="color" data-bind="background.type"><span>Solid colour</span></label>
+            <label class="radio"><input type="radio" name="bgtype" value="gradient" data-bind="background.type"><span>Gradient</span></label>
+            <label class="radio"><input type="radio" name="bgtype" value="image" data-bind="background.type"><span>Image</span></label>
+          </fieldset>
+          <div id="bg-gradient">
+            <div class="field"><span class="label">Gradient end</span><label class="color"><input type="color" data-bind="background.to" aria-label="Gradient end colour"><input type="text" data-bind="background.to" maxlength="7" spellcheck="false" aria-label="Gradient end hex"></label></div>
+            <label class="field"><span class="label">Angle <output data-out="background.angle"></output></span><input type="range" min="0" max="360" step="5" data-bind="background.angle"></label>
+          </div>
+          <div id="bg-image">
+            <div class="field drop" data-drop="background">
+              <div class="upload"><img id="bg-thumb" alt="" hidden><label class="btn small" for="bg-file">Choose image</label><input type="file" id="bg-file" accept="image/png,image/jpeg,image/webp" class="visually-hidden"><button type="button" class="btn small ghost" id="bg-clear" hidden>Remove</button></div>
+              <small>JPEG, PNG or WebP. Drop a file here or choose one. Large photos are resized to 1920 pixels wide and compressed, so the sign-in page stays quick.</small>
+            </div>
+            <label class="field"><span class="label">Dim the image <output data-out="background.overlay" data-unit="%"></output></span><input type="range" min="0" max="90" step="5" data-bind="background.overlay"></label>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-shape" aria-labelledby="tab-shape" hidden>
+          <fieldset class="field">
+            <legend class="label">Layout</legend>
+            <label class="radio"><input type="radio" name="layout" value="center" data-bind="layout"><span>Centred card</span></label>
+            <label class="radio"><input type="radio" name="layout" value="split" data-bind="layout"><span>Panel on the right, background on the left</span></label>
+          </fieldset>
+          <label class="field"><span class="label">Corner radius <output data-out="radius" data-unit=" px"></output></span><input type="range" min="0" max="28" step="1" data-bind="radius"></label>
+          <label class="field"><span class="label">Card width <output data-out="cardWidth" data-unit=" px"></output></span><input type="range" min="360" max="640" step="10" data-bind="cardWidth"></label>
+          <label class="field"><span class="label">Card shadow</span><select data-bind="shadow"><option value="none">None</option><option value="soft">Soft</option><option value="strong">Strong</option></select></label>
+          <fieldset class="field">
+            <legend class="label">Card</legend>
+            <label class="field"><span class="label">Border <output data-out="card.border" data-unit=" px"></output></span><input type="range" min="0" max="4" step="1" data-bind="card.border"></label>
+            <label class="field"><span class="label">Inner spacing <output data-out="card.padding" data-unit=" px"></output></span><input type="range" min="16" max="64" step="2" data-bind="card.padding"></label>
+          </fieldset>
+          <fieldset class="field">
+            <legend class="label">Message banner</legend>
+            <label class="field"><span class="label">Banner style</span><select data-bind="banner.style"><option value="soft">Soft</option><option value="solid">Solid</option><option value="outline">Outline</option></select><small>Warnings, errors and success messages above the form. Open One-time code or New password to see one.</small></label>
+            <label class="check"><input type="checkbox" data-bind="banner.collapsible"><span>Let visitors collapse a banner</span></label>
+          </fieldset>
+          <fieldset class="field">
+            <legend class="label">Tooltip</legend>
+            <label class="field"><span class="label">Tooltip style</span><select data-bind="tooltip.style"><option value="inverse">Inverse</option><option value="card">Card</option><option value="accent">Accent</option></select></label>
+            <label class="check"><input type="checkbox" id="tip-demo"><span>Show a sample tooltip in the preview</span></label>
+            <small>Preview only. Keycloak shows tooltips on hover, so none is visible by default.</small>
+          </fieldset>
+          <label class="field"><span class="label">Typeface</span><select data-bind="font" id="font"></select><small>System font stacks only: nothing is downloaded when someone signs in.</small></label>
+        </div>
+
+        <div role="tabpanel" id="panel-place" aria-labelledby="tab-place" hidden>
+          <p class="hint">Move and resize parts of the page. Switch on Edit layout above the preview to drag them, or type exact values here. Desktop and mobile are set separately.</p>
+          <div class="seg wide" role="group" aria-label="Device to edit" id="place-device">
+            <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
+            <button type="button" data-device="mobile" aria-pressed="false">Mobile</button>
+          </div>
+          <div id="place-list" class="place-list"></div>
+          <button type="button" class="btn small ghost" id="place-reset">Reset this device's layout</button>
+        </div>
+
+        <div role="tabpanel" id="panel-text" aria-labelledby="tab-text" hidden>
+          <label class="field"><span class="label">Language</span><select id="words-locale"></select></label>
+          <p class="hint">Reword the texts for this language. Leave a box empty to keep Keycloak's own wording, shown in grey. Other languages are not touched.</p>
+          <p class="hint" id="words-nopreview" hidden>The preview has no page in this language: the words still go into the download.</p>
+          <div id="texts"></div>
+        </div>
+
+        <div role="tabpanel" id="panel-code" aria-labelledby="tab-code" hidden>
+          <label class="field"><span class="label">Extra CSS</span><textarea data-bind="customCss" rows="9" spellcheck="false" maxlength="20000" placeholder="#kc-form-login { max-width: 22rem; }"></textarea><small>Added last, so it wins. Applies to the preview and to the download.</small></label>
+          <details>
+            <summary>Generated theme.css</summary>
+            <pre id="css-out" tabindex="0"></pre>
+          </details>
+          <hr>
+          <div class="row">
+            <button type="button" class="btn small" id="save">Save design (.json)</button>
+            <label class="btn small ghost" for="load-file">Open design</label>
+            <input type="file" id="load-file" accept="application/json,.json" class="visually-hidden">
+            <button type="button" class="btn small ghost" id="reset">Start over</button>
+          </div>
+        </div>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </aside>
+
+    <section class="stage" aria-label="Preview">
+      <div class="stage-bar">
+        <div class="pages" id="pages" role="group" aria-label="Page to preview"></div>
+        <div class="stage-tools">
+          <button type="button" class="btn small" id="edit-toggle" aria-pressed="false">Edit layout</button>
+          <label class="field inline preview-lang"><span>Language</span><select id="preview-locale" aria-label="Preview language"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="ar">العربية</option></select></label>
+          <div class="seg" role="group" aria-label="Devices" id="devices">
+            <button type="button" data-device="both" aria-pressed="true">Both</button>
+            <button type="button" data-device="desktop" aria-pressed="false">Desktop</button>
+            <button type="button" data-device="mobile" aria-pressed="false">Mobile</button>
+          </div>
+          <div class="seg" role="group" aria-label="Preview colour scheme" id="schemes">
+            <button type="button" data-scheme="system" aria-pressed="true">System</button>
+            <button type="button" data-scheme="light" aria-pressed="false">Light</button>
+            <button type="button" data-scheme="dark" aria-pressed="false">Dark</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bench" id="bench">
+        <figure class="device desktop" id="dev-desktop">
+          <div class="chrome"><i></i><i></i><i></i><span class="url" id="url-desktop">sso.example.com/realms/acme</span></div>
+          <div class="screen"><iframe title="Desktop preview" sandbox="allow-same-origin" loading="eager"></iframe></div>
+          <figcaption>Desktop <span>1280 × 800</span></figcaption>
+        </figure>
+        <figure class="device phone" id="dev-mobile">
+          <div class="notch" aria-hidden="true"></div>
+          <div class="screen"><iframe title="Mobile preview" sandbox="allow-same-origin" loading="eager"></iframe></div>
+          <figcaption>Mobile <span>390 × 844</span></figcaption>
+        </figure>
+      </div>
+      <p class="note">These are Keycloak's real sign-in pages, captured from <span id="snap-version">a real server</span>, with your theme laid over them. Keycloak renders the same markup when the theme is installed.</p>
+    </section>
+  </div>
+
+  <div class="dock" role="region" aria-label="Download">
+    <div class="dock-text">
+      <strong id="dock-name">my-theme</strong>
+      <span id="dock-meta"></span>
+    </div>
+    <div class="dock-actions">
+      <button type="button" class="btn primary" id="dl-zip">Download theme folder (.zip)</button>
+      <button type="button" class="btn" id="dl-jar">Download provider JAR (.jar)</button>
+      <a class="btn ghost" href="#install">How to install</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ INSTALL -->
+<section id="view-install" class="view doc" aria-label="Install" hidden><article id="doc-install"></article></section>
+
+<!-- ================================================================ VERSIONS -->
+<section id="view-versions" class="view doc" aria-label="Versions" hidden><article id="doc-versions"></article></section>
+
+</main>
+
+<footer class="foot">
+  <span data-i18n="foot.local">Runs entirely in your browser: your logo, colours and texts are never uploaded. MIT licensed.</span>
+  <span data-i18n="foot.affil">Not affiliated with the Keycloak project.</span>
+  <a href="https://hbenali.ovh" target="_blank" rel="noopener noreferrer">hbenali.ovh</a>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

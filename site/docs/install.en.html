@@ -1,0 +1,72 @@
+<h1>Install your theme on Keycloak</h1>
+<p class="lead">The studio gives you the same theme in two packagings. Use the <b>folder</b> for a plain server or a container volume, the <b>JAR</b> when you build your own image or run on Kubernetes. Either way the login theme is called <code class="name">my-theme</code> (the name you chose in the studio).</p>
+
+<h2 id="before">Before you start</h2>
+<ul>
+  <li>Keycloak 22 or later. The <a href="#versions">versions page</a> lists what CI installs the theme on, and which base theme each version offers.</li>
+  <li><b>keycloak.v2</b> needs Keycloak 24 or later. On older servers pick the <b>keycloak</b> (classic) base in the studio.</li>
+  <li>The theme changes nothing but CSS, a small script, images and message texts. It overrides no template, so a Keycloak update does not break it.</li>
+</ul>
+
+<h2 id="folder">A. Theme folder (.zip)</h2>
+<h3>Server from the archive</h3>
+<pre><code>unzip my-theme.zip -d /opt/keycloak/themes/
+/opt/keycloak/bin/kc.sh start-dev</code></pre>
+<p>The zip holds <code>my-theme/login/…</code>, so extracting into <code>themes/</code> is all it takes. In production run <code>kc.sh build</code> and then <code>kc.sh start</code>.</p>
+<h3>Docker or Podman</h3>
+<pre><code>unzip my-theme.zip -d ./themes
+chmod -R a+rX themes
+docker run --rm -p 8080:8080 \
+  -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
+  -v "$PWD/themes/my-theme:/opt/keycloak/themes/my-theme:ro" \
+  quay.io/keycloak/keycloak:26.8.2 start-dev</code></pre>
+<p>The container runs as user 1000, so the files must be readable by everyone (the <code>chmod</code> above).</p>
+
+<h2 id="jar">B. Provider JAR (.jar)</h2>
+<p>A JAR in <code>providers/</code> is picked up when Keycloak is built, which suits images and orchestrators.</p>
+<pre><code>cp my-theme.jar /opt/keycloak/providers/
+/opt/keycloak/bin/kc.sh build</code></pre>
+<h3>Your own image</h3>
+<pre><code>FROM quay.io/keycloak/keycloak:26.8.2 AS builder
+COPY my-theme.jar /opt/keycloak/providers/
+RUN /opt/keycloak/bin/kc.sh build
+
+FROM quay.io/keycloak/keycloak:26.8.2
+COPY --from=builder /opt/keycloak/ /opt/keycloak/
+ENTRYPOINT ["/opt/keycloak/bin/kc.sh"]</code></pre>
+<h3>Keycloak Operator on Kubernetes</h3>
+<p>Build and push the image above, then set it in the <code>Keycloak</code> resource with <code>spec.image</code> and add <code>spec.startOptimized: true</code>, since the image is already built.</p>
+
+<h2 id="activate">Turn it on for a realm</h2>
+<ol>
+  <li>Open the Admin Console and pick your realm.</li>
+  <li>Go to <b>Realm settings</b>, then <b>Themes</b>. Set <b>Login theme</b> to <code class="name">my-theme</code> and save.</li>
+  <li>Open the realm's sign-in page in a private window.</li>
+</ol>
+<p>The same from the command line:</p>
+<pre><code>kcadm.sh config credentials --server http://localhost:8080 --realm master --user admin
+kcadm.sh update realms/myrealm -s loginTheme=my-theme</code></pre>
+<p>Registration, password reset, one-time codes and error pages pick the theme up without any other step. They are all in the studio's preview.</p>
+
+<h2 id="languages">Languages</h2>
+<p>Words you changed in the studio are written to <code>messages_&lt;language&gt;.properties</code>, one file per language. Keycloak shows them when the visitor's language matches. For a language to appear in the selector, enable it in the realm: <b>Realm settings</b>, <b>Localization</b>, <b>Supported locales</b>. Texts you did not change keep Keycloak's own translation.</p>
+
+<h2 id="darkmode">Dark mode</h2>
+<p>With <b>Follow the visitor's system</b> the pages use your dark palette when the visitor's system is dark. If you kept the switch on, a button in the corner lets visitors choose, and their choice is remembered in the browser (<code>localStorage</code>, key <code>kts-scheme</code>). The switch is loaded with Keycloak's <code>scripts</code> theme property; without the script the system setting still applies.</p>
+
+<h2 id="iterate">Editing while you work</h2>
+<p><code>start-dev</code> turns theme caching off, so reload after changing a file. In production restart Keycloak after replacing the theme.</p>
+
+<h2 id="problems">If something looks wrong</h2>
+<dl>
+  <dt>The theme is not in the list</dt>
+  <dd>The path must be <code>themes/my-theme/login/theme.properties</code>. A zip extracted one level too deep is the usual cause. For a JAR, run <code>kc.sh build</code> again.</dd>
+  <dt>The page is unstyled, or looks like the old version</dt>
+  <dd>Hard reload (Ctrl+Shift+R). If a proxy sits in front of Keycloak, clear its cache: theme files are served with a long max-age in production.</dd>
+  <dt>The logo does not show</dt>
+  <dd>It is drawn on the <code>#kc-header-wrapper</code> element through CSS. A custom template that removes or renames that element bypasses it.</dd>
+  <dt>I also override templates (.ftl)</dt>
+  <dd>Put them in the same folder. They win over the parent theme, and this theme's CSS still applies.</dd>
+  <dt>Dark mode does not follow the system</dt>
+  <dd>Check that the studio's colour scheme is <b>Follow the visitor's system</b>. On <b>keycloak.v2</b> the theme sets <code>darkMode=false</code> on purpose, so that your palettes decide rather than Keycloak's own dark style.</dd>
+</dl>

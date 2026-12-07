@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html class="login-pf" lang="fr" dir="ltr">
+
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'">
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+            <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Se connecter à Acme</title>
+        <link rel="icon" href="../res/login/keycloak/img/favicon.ico" />
+        <link href="../res/common/keycloak/vendor/patternfly-v4/patternfly.min.css" rel="stylesheet" />
+        <link href="../res/common/keycloak/vendor/patternfly-v3/css/patternfly.min.css" rel="stylesheet" />
+        <link href="../res/common/keycloak/vendor/patternfly-v3/css/patternfly-additions.min.css" rel="stylesheet" />
+        <link href="../res/common/keycloak/lib/pficon/pficon.css" rel="stylesheet" />
+        <link href="../res/login/keycloak/css/login.css" rel="stylesheet" />
+    
+    
+    
+    
+        
+</head>
+
+<body class="" data-page-id="login-login">
+<div class="login-pf-page">
+    <div id="kc-header" class="login-pf-page-header">
+        <div id="kc-header-wrapper"
+             class="">Acme</div>
+    </div>
+    <div class="card-pf">
+        <header class="login-pf-header">
+                <div class="pf-c-dropdown" id="kc-locale">
+                    <div id="kc-locale-wrapper" class="">
+                        <div id="kc-locale-dropdown" class="menu-button-links ">
+                            <button tabindex="1" id="kc-current-locale-link" aria-label="languages" aria-haspopup="true" aria-expanded="false" aria-controls="language-switch1">Français</button>
+                            <ul role="menu" tabindex="-1" aria-labelledby="kc-current-locale-link" aria-activedescendant="" id="language-switch1" class="pf-c-dropdown__menu pf-m-align-right">
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-1" class="pf-c-dropdown__menu-item" href="#">Allemand (Deutsch)</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-2" class="pf-c-dropdown__menu-item" href="#">Anglais (English)</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-3" class="pf-c-dropdown__menu-item" href="#">Arabe (العربية)</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-4" class="pf-c-dropdown__menu-item" href="#">Espagnol (Español)</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-5" class="pf-c-dropdown__menu-item" href="#">Français</a>
+                                    </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <h1 id="kc-page-title">        Connectez-vous à votre compte
+
+</h1>
+      </header>
+      <div id="kc-content">
+        <div id="kc-content-wrapper">
+
+
+        <div id="kc-form">
+          <div id="kc-form-wrapper">
+                <form id="kc-form-login" onsubmit="login.disabled = true; return true;" action="#" method="post">
+                        <div class="form-group">
+                            <label for="username" class="pf-c-form__label pf-c-form__label-text">Nom d&#39;utilisateur ou courriel</label>
+
+                            <input tabindex="2" id="username" class="pf-c-form-control" name="username" value=""  type="text"
+                                   autofocus autocomplete="username"
+                                   aria-invalid=""
+                                   dir="ltr"
+                            />
+
+
+                        </div>
+
+                    <div class="form-group">
+                        <label for="password" class="pf-c-form__label pf-c-form__label-text">Mot de passe</label>
+
+                        <div class="pf-c-input-group" dir="ltr">
+                            <input tabindex="3" id="password" class="pf-c-form-control" name="password" type="password" autocomplete="current-password"
+                                   aria-invalid=""
+                            />
+                            <button class="pf-c-button pf-m-control" type="button" aria-label="Montrer le mot de passe"
+                                    aria-controls="password" data-password-toggle tabindex="4"
+                                    data-icon-show="fa fa-eye" data-icon-hide="fa fa-eye-slash"
+                                    data-label-show="Montrer le mot de passe" data-label-hide="Masquer le mot de passe">
+                                <i class="fa fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+
+
+                    </div>
+
+                    <div class="form-group login-pf-settings">
+                        <div id="kc-form-options">
+                                <div class="checkbox">
+                                    <label>
+                                            <input tabindex="5" id="rememberMe" name="rememberMe" type="checkbox"> Se souvenir de moi
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="">
+                                    <span><a tabindex="6" href="#">Mot de passe oublié ?</a></span>
+                            </div>
+
+                      </div>
+
+                      <div id="kc-form-buttons" class="form-group">
+                          <input type="hidden" id="id-hidden-input" name="credentialId" />
+                          <input tabindex="7" class="pf-c-button pf-m-primary pf-m-block btn-lg" name="login" id="kc-login" type="submit" value="Connexion"/>
+                      </div>
+                </form>
+            </div>
+        </div>
+        
+
+
+
+
+            <div id="kc-social-providers" class="kc-social-section kc-social-gray">
+                <hr/>
+                <h2>Ou se connecter avec</h2>
+
+                <ul class="pf-c-login__main-footer-links kc-social-links ">
+                        <li>
+                            <a data-once-link data-disabled-class="pf-m-aria-disabled" id="social-github"
+                                    class="pf-c-button pf-m-control pf-m-block kc-social-item kc-social-gray "
+                                    type="button" href="#">
+                                    <i class="kc-social-provider-logo kc-social-gray fa fa-github" aria-hidden="true"></i>
+                                    <span class="kc-social-provider-name kc-social-icon-text">GitHub</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a data-once-link data-disabled-class="pf-m-aria-disabled" id="social-google"
+                                    class="pf-c-button pf-m-control pf-m-block kc-social-item kc-social-gray "
+                                    type="button" href="#">
+                                    <i class="kc-social-provider-logo kc-social-gray fa fa-google" aria-hidden="true"></i>
+                                    <span class="kc-social-provider-name kc-social-icon-text">Google</span>
+                            </a>
+                        </li>
+                </ul>
+            </div>
+
+
+              <div id="kc-info" class="login-pf-signup">
+                  <div id="kc-info-wrapper" class="">
+            <div id="kc-registration-container">
+                <div id="kc-registration">
+                    <span>Nouvel utilisateur ? <a tabindex="8"
+                                                 href="#">Enregistrement</a></span>
+                </div>
+            </div>
+
+                  </div>
+              </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

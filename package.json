@@ -1,0 +1,13 @@
+{
+  "name": "keycloak-theme-studio",
+  "version": "0.1.0",
+  "description": "Design, preview (desktop and mobile) and download a Keycloak login theme, fully in the browser",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "serve": "python3 -m http.server 8080 --directory site"
+  }
+}

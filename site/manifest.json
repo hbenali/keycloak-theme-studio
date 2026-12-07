@@ -1,0 +1,10 @@
+{
+  "name": "Keycloak Theme Studio",
+  "short_name": "Theme Studio",
+  "description": "Design, preview and download a Keycloak login theme in the browser.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#14202b",
+  "theme_color": "#0b5f5f",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,8 @@
+# Keycloak Theme Studio
+
+> A browser tool to design a Keycloak login theme, preview it on desktop and mobile in light and dark, and download it as a theme folder (.zip) or provider JAR. Everything runs client-side; nothing is uploaded. Source: https://github.com/hbenali/keycloak-theme-studio (MIT).
+
+- Studio: https://kctheme.hbenali.ovh/
+- Install guide: https://kctheme.hbenali.ovh/#install
+- Tested Keycloak versions: https://kctheme.hbenali.ovh/#versions
+- Machine-readable versions: https://kctheme.hbenali.ovh/data/versions.json

@@ -1,0 +1,72 @@
+<h1>Installer votre thème sur Keycloak</h1>
+<p class="lead">Le studio fournit le même thème sous deux formes. Prenez le <b>dossier</b> pour un serveur classique ou un volume de conteneur, le <b>JAR</b> si vous construisez votre propre image ou utilisez Kubernetes. Dans les deux cas, le thème de connexion s'appelle <code class="name">my-theme</code> (le nom choisi dans le studio).</p>
+
+<h2 id="before">Avant de commencer</h2>
+<ul>
+  <li>Keycloak 22 ou plus récent. La <a href="#versions">page Versions</a> liste les versions sur lesquelles la CI installe le thème, et le thème de base proposé par chacune.</li>
+  <li><b>keycloak.v2</b> demande Keycloak 24 ou plus récent. Sur un serveur plus ancien, choisissez la base <b>keycloak</b> (classique) dans le studio.</li>
+  <li>Le thème ne modifie que du CSS, un petit script, des images et des textes. Il ne remplace aucun template : une mise à jour de Keycloak ne le casse pas.</li>
+</ul>
+
+<h2 id="folder">A. Dossier du thème (.zip)</h2>
+<h3>Serveur depuis l'archive</h3>
+<pre><code>unzip my-theme.zip -d /opt/keycloak/themes/
+/opt/keycloak/bin/kc.sh start-dev</code></pre>
+<p>Le zip contient <code>my-theme/login/…</code> : il suffit de l'extraire dans <code>themes/</code>. En production, lancez <code>kc.sh build</code> puis <code>kc.sh start</code>.</p>
+<h3>Docker ou Podman</h3>
+<pre><code>unzip my-theme.zip -d ./themes
+chmod -R a+rX themes
+docker run --rm -p 8080:8080 \
+  -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
+  -v "$PWD/themes/my-theme:/opt/keycloak/themes/my-theme:ro" \
+  quay.io/keycloak/keycloak:26.8.2 start-dev</code></pre>
+<p>Le conteneur tourne avec l'utilisateur 1000 : les fichiers doivent être lisibles par tous (le <code>chmod</code> ci-dessus).</p>
+
+<h2 id="jar">B. JAR provider (.jar)</h2>
+<p>Un JAR placé dans <code>providers/</code> est pris en compte à la construction de Keycloak, ce qui convient aux images et aux orchestrateurs.</p>
+<pre><code>cp my-theme.jar /opt/keycloak/providers/
+/opt/keycloak/bin/kc.sh build</code></pre>
+<h3>Votre propre image</h3>
+<pre><code>FROM quay.io/keycloak/keycloak:26.8.2 AS builder
+COPY my-theme.jar /opt/keycloak/providers/
+RUN /opt/keycloak/bin/kc.sh build
+
+FROM quay.io/keycloak/keycloak:26.8.2
+COPY --from=builder /opt/keycloak/ /opt/keycloak/
+ENTRYPOINT ["/opt/keycloak/bin/kc.sh"]</code></pre>
+<h3>Keycloak Operator sur Kubernetes</h3>
+<p>Construisez et poussez l'image ci-dessus, puis indiquez-la dans la ressource <code>Keycloak</code> avec <code>spec.image</code>, et ajoutez <code>spec.startOptimized: true</code> puisque l'image est déjà construite.</p>
+
+<h2 id="activate">L'activer pour un realm</h2>
+<ol>
+  <li>Ouvrez la console d'administration et choisissez votre realm.</li>
+  <li>Allez dans <b>Realm settings</b>, puis <b>Themes</b>. Choisissez <code class="name">my-theme</code> pour <b>Login theme</b> et enregistrez.</li>
+  <li>Ouvrez la page de connexion du realm dans une fenêtre privée.</li>
+</ol>
+<p>La même chose en ligne de commande :</p>
+<pre><code>kcadm.sh config credentials --server http://localhost:8080 --realm master --user admin
+kcadm.sh update realms/myrealm -s loginTheme=my-theme</code></pre>
+<p>Inscription, réinitialisation du mot de passe, codes à usage unique et pages d'erreur prennent le thème sans autre étape. Elles figurent toutes dans l'aperçu du studio.</p>
+
+<h2 id="languages">Langues</h2>
+<p>Les textes modifiés dans le studio sont écrits dans <code>messages_&lt;langue&gt;.properties</code>, un fichier par langue. Keycloak les affiche quand la langue du visiteur correspond. Pour qu'une langue apparaisse dans le sélecteur, activez-la dans le realm : <b>Realm settings</b>, <b>Localization</b>, <b>Supported locales</b>. Les textes que vous n'avez pas modifiés gardent la traduction de Keycloak.</p>
+
+<h2 id="darkmode">Mode sombre</h2>
+<p>Avec <b>Suivre le système du visiteur</b>, les pages utilisent votre palette sombre quand le système du visiteur est sombre. Si vous avez gardé l'interrupteur, un bouton dans le coin permet au visiteur de choisir, et son choix est retenu dans le navigateur (<code>localStorage</code>, clé <code>kts-scheme</code>). L'interrupteur est chargé par la propriété de thème <code>scripts</code> de Keycloak ; sans le script, le réglage du système s'applique toujours.</p>
+
+<h2 id="iterate">Modifier en travaillant</h2>
+<p><code>start-dev</code> désactive le cache des thèmes : rechargez la page après chaque modification. En production, redémarrez Keycloak après avoir remplacé le thème.</p>
+
+<h2 id="problems">En cas de souci</h2>
+<dl>
+  <dt>Le thème n'apparaît pas dans la liste</dt>
+  <dd>Le chemin doit être <code>themes/my-theme/login/theme.properties</code>. Un zip extrait un niveau trop bas en est la cause habituelle. Pour un JAR, relancez <code>kc.sh build</code>.</dd>
+  <dt>La page n'est pas stylée, ou ressemble à l'ancienne version</dt>
+  <dd>Rechargement forcé (Ctrl+Maj+R). Si un proxy se trouve devant Keycloak, videz son cache : en production, les fichiers du thème sont servis avec un max-age long.</dd>
+  <dt>Le logo ne s'affiche pas</dt>
+  <dd>Il est dessiné sur l'élément <code>#kc-header-wrapper</code> par le CSS. Un template personnalisé qui supprime ou renomme cet élément le contourne.</dd>
+  <dt>Je remplace aussi des templates (.ftl)</dt>
+  <dd>Placez-les dans le même dossier. Ils l'emportent sur le thème parent, et le CSS de ce thème s'applique toujours.</dd>
+  <dt>Le mode sombre ne suit pas le système</dt>
+  <dd>Vérifiez que le schéma de couleurs du studio est <b>Suivre le système du visiteur</b>. Sur <b>keycloak.v2</b>, le thème règle volontairement <code>darkMode=false</code>, pour que ce soient vos palettes qui décident et non le style sombre propre à Keycloak.</dd>
+</dl>

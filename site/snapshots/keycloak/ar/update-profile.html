@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html class="login-pf" lang="ar" dir="rtl">
+
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'">
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+            <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>تسجيل الدخول إلى Acme</title>
+        <link rel="icon" href="../res/login/keycloak/img/favicon.ico" />
+        <link href="../res/common/keycloak/vendor/patternfly-v4/patternfly.min.css" rel="stylesheet" />
+        <link href="../res/common/keycloak/vendor/patternfly-v3/css/patternfly.min.css" rel="stylesheet" />
+        <link href="../res/common/keycloak/vendor/patternfly-v3/css/patternfly-additions.min.css" rel="stylesheet" />
+        <link href="../res/common/keycloak/lib/pficon/pficon.css" rel="stylesheet" />
+        <link href="../res/login/keycloak/css/login.css" rel="stylesheet" />
+    
+    
+    
+    
+        
+</head>
+
+<body class="" data-page-id="login-login-update-profile">
+<div class="login-pf-page">
+    <div id="kc-header" class="login-pf-page-header">
+        <div id="kc-header-wrapper"
+             class="">Acme</div>
+    </div>
+    <div class="card-pf">
+        <header class="login-pf-header">
+                <div class="pf-c-dropdown" id="kc-locale">
+                    <div id="kc-locale-wrapper" class="">
+                        <div id="kc-locale-dropdown" class="menu-button-links ">
+                            <button tabindex="1" id="kc-current-locale-link" aria-label="languages" aria-haspopup="true" aria-expanded="false" aria-controls="language-switch1">العربية</button>
+                            <ul role="menu" tabindex="-1" aria-labelledby="kc-current-locale-link" aria-activedescendant="" id="language-switch1" class="pf-c-dropdown__menu pf-m-align-right">
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-1" class="pf-c-dropdown__menu-item" href="#">الإسبانية (Español)</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-2" class="pf-c-dropdown__menu-item" href="#">الألمانية (Deutsch)</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-3" class="pf-c-dropdown__menu-item" href="#">الإنجليزية (English)</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-4" class="pf-c-dropdown__menu-item" href="#">العربية</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-5" class="pf-c-dropdown__menu-item" href="#">الفرنسية (Français)</a>
+                                    </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="">
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 subtitle">
+                        <span class="subtitle"><span class="required">*</span> الحقول المطلوبة</span>
+                    </div>
+                    <div class="col-md-10">
+                        <h1 id="kc-page-title">        تحديث معلومات الحساب
+</h1>
+                    </div>
+                </div>
+      </header>
+      <div id="kc-content">
+        <div id="kc-content-wrapper">
+
+              <div class="alert-warning pf-c-alert pf-m-inline pf-m-warning">
+                  <div class="pf-c-alert__icon">
+                      
+                      <span class="fa fa-fw fa-exclamation-triangle"></span>
+                      
+                      
+                  </div>
+                      <span class="pf-c-alert__title kc-feedback-text">تحتاج إلى تحديث الملف الشخصي لتفعيل حسابك.</span>
+              </div>
+
+        <form id="kc-update-profile-form" class="form-horizontal" action="#" method="post">
+
+	
+
+
+
+			<div class="form-group">
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+					<label for="email" class="pf-c-form__label pf-c-form__label-text">البريد الإلكتروني</label>
+					<span class="required">*</span>
+				</div>
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+	<input type="text" id="email" name="email" value="profile@example.org" class="pf-c-form-control"
+		aria-invalid=""
+		
+		autocomplete="email"
+		
+		
+		
+		
+		
+		
+		
+		
+	/>
+				</div>
+			</div>
+
+
+
+
+			<div class="form-group">
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+					<label for="firstName" class="pf-c-form__label pf-c-form__label-text">الاسم الأول</label>
+					<span class="required">*</span>
+				</div>
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+	<input type="text" id="firstName" name="firstName" value="profile" class="pf-c-form-control"
+		aria-invalid=""
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+	/>
+				</div>
+			</div>
+
+
+
+
+			<div class="form-group">
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+					<label for="lastName" class="pf-c-form__label pf-c-form__label-text">الاسم الأخير</label>
+					<span class="required">*</span>
+				</div>
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+	<input type="text" id="lastName" name="lastName" value="Demo" class="pf-c-form-control"
+		aria-invalid=""
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+	/>
+				</div>
+			</div>
+
+
+
+            <div class="form-group">
+                <div id="kc-form-options" class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                    <div class="">
+                    </div>
+                </div>
+
+                <div id="kc-form-buttons" class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                        <input class="pf-c-button pf-m-primary pf-m-block btn-lg" type="submit" value="إرسال" />
+                </div>
+            </div>
+        </form>
+
+
+
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

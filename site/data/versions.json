@@ -1,0 +1,70 @@
+{
+  "snapshots": "26.8.2",
+  "tested": [
+    {
+      "version": "22.0.5",
+      "classic": true,
+      "v2": false
+    },
+    {
+      "version": "23.0.7",
+      "classic": true,
+      "v2": false
+    },
+    {
+      "version": "24.0.5",
+      "classic": true,
+      "v2": true
+    },
+    {
+      "version": "25.0.6",
+      "classic": true,
+      "v2": true
+    },
+    {
+      "version": "26.0.8",
+      "classic": true,
+      "v2": true
+    },
+    {
+      "version": "26.1.5",
+      "classic": true,
+      "v2": true
+    },
+    {
+      "version": "26.2.5",
+      "classic": true,
+      "v2": true
+    },
+    {
+      "version": "26.3.5",
+      "classic": true,
+      "v2": true
+    },
+    {
+      "version": "26.4.7",
+      "classic": true,
+      "v2": true
+    },
+    {
+      "version": "26.5.7",
+      "classic": true,
+      "v2": true
+    },
+    {
+      "version": "26.6.4",
+      "classic": true,
+      "v2": true
+    },
+    {
+      "version": "26.7.5",
+      "classic": true,
+      "v2": true
+    },
+    {
+      "version": "26.8.2",
+      "classic": true,
+      "v2": true
+    }
+  ]
+}

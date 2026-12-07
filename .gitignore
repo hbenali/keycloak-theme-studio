@@ -1,0 +1,20 @@
+# dependencies and build output
+node_modules/
+vendor/
+dist/
+coverage/
+*.out
+*.test
+
+# editors, OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# local secrets and keys: never commit these
+.env
+.env.*
+*.pem
+*.key
+site/snapshots/*/_render.html

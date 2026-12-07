@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html class="login-pf" lang="ar" dir="rtl">
+
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'">
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+            <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>تسجيل الدخول إلى Acme</title>
+        <link rel="icon" href="../res/login/keycloak/img/favicon.ico" />
+        <link href="../res/common/keycloak/vendor/patternfly-v4/patternfly.min.css" rel="stylesheet" />
+        <link href="../res/common/keycloak/vendor/patternfly-v3/css/patternfly.min.css" rel="stylesheet" />
+        <link href="../res/common/keycloak/vendor/patternfly-v3/css/patternfly-additions.min.css" rel="stylesheet" />
+        <link href="../res/common/keycloak/lib/pficon/pficon.css" rel="stylesheet" />
+        <link href="../res/login/keycloak/css/login.css" rel="stylesheet" />
+    
+    
+    
+    
+        
+</head>
+
+<body class="" data-page-id="login-login-config-totp">
+<div class="login-pf-page">
+    <div id="kc-header" class="login-pf-page-header">
+        <div id="kc-header-wrapper"
+             class="">Acme</div>
+    </div>
+    <div class="card-pf">
+        <header class="login-pf-header">
+                <div class="pf-c-dropdown" id="kc-locale">
+                    <div id="kc-locale-wrapper" class="">
+                        <div id="kc-locale-dropdown" class="menu-button-links ">
+                            <button tabindex="1" id="kc-current-locale-link" aria-label="languages" aria-haspopup="true" aria-expanded="false" aria-controls="language-switch1">العربية</button>
+                            <ul role="menu" tabindex="-1" aria-labelledby="kc-current-locale-link" aria-activedescendant="" id="language-switch1" class="pf-c-dropdown__menu pf-m-align-right">
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-1" class="pf-c-dropdown__menu-item" href="#">الإسبانية (Español)</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-2" class="pf-c-dropdown__menu-item" href="#">الألمانية (Deutsch)</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-3" class="pf-c-dropdown__menu-item" href="#">الإنجليزية (English)</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-4" class="pf-c-dropdown__menu-item" href="#">العربية</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-5" class="pf-c-dropdown__menu-item" href="#">الفرنسية (Français)</a>
+                                    </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <h1 id="kc-page-title">
+        إعداد تطبيق هاتف مصادق
+</h1>
+      </header>
+      <div id="kc-content">
+        <div id="kc-content-wrapper">
+
+              <div class="alert-warning pf-c-alert pf-m-inline pf-m-warning">
+                  <div class="pf-c-alert__icon">
+                      
+                      <span class="fa fa-fw fa-exclamation-triangle"></span>
+                      
+                      
+                  </div>
+                      <span class="pf-c-alert__title kc-feedback-text">تحتاج إلى إعداد المصادقة بالهاتف الذكي لتفعيل حسابك.</span>
+              </div>
+
+
+        <ol id="kc-totp-settings">
+            <li>
+                <p>قم بتثبيت إحدى التطبيقات التالية على هاتفك المتنقل:</p>
+
+                <ul id="kc-totp-supported-apps">
+                        <li>Microsoft Authenticator</li>
+                        <li>Google Authenticator</li>
+                        <li>FreeOTP</li>
+                </ul>
+            </li>
+
+                <li>
+                    <p>افتح التطبيق ثم امسح رمز الاستجابة السريعة:</p>
+                    <img id="kc-totp-secret-qr-code" src="data:image/png;base64, iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACk0lEQVR4Xu2YPa6rMBBGB1FQsgR2AhuLRKRsLNkJS0hJgTLvO2PCu+FJt3mFp4gLB/k4kj2en882/7Vtdh75bF9+HvlsX34e+Wzwp5k1z3mx6XmxdXJfrBFQm3Pw2f0Bb8TVtd7d+20IkIJfrHsw6d5fBzaxd00qbny17q9+s9W0/lzcr9bJoIv41Rz75uFx/i32vblNrqN//esfFXnEz2WQkX905/iqx0vbhs5lZBt7d7P+PZqAy7Ql4YBkZPdVS1/okvBlHRXaHV9ePJWdZOHxLdfUgpV1RpY+yTUJpxRcDukv20vLKk8l/8gJxvf+KnMn4WgLayyd0bId3CEF90UHfsNJdfQqMngqNn+vvzYvR28R1ep2mx/5uzbXgZfuZa3LCVT/pqfhE0l4i+BCOsjSKB1NKpXas3B18x46jd9wB9XnH/mpKqe0KGsjHeSkY38j/xgiLAl3YnkLkfOWhoRTFq6fDn1TiuDEdPJPgBQ8UqOSuKMPyT+hb7ojfipzRQ1LH+KSEplInjqXIpiBIwhVZKQKFTpETUEd/8zACeiwKtJL+mbDSck/R32py8k6On++uETJ3ExHZOfgVGXud3GrE9LYg5x++EdtvktrBtA3lyG2E5GegWNfozSPu2uy9J/1rzaXLYVKfgz7Wiixwz8qczpFDfpLXsn7QgRRKIkkPKS/AtqG/ekDzf22b20urdDddf67/iqlWbvB5hl4tD2gl+OmQs3OwVkrqjD0V9Q/I8j/3j9r85n3oxnTXofCG42xnRyc9zeyTuRvp/6N2lIuLheI1OjEt6QXLyHJuKMKubXrphKRlIXH+bcIrmuxqrrQFEm4hUMuUaS7uAkw6Xj/qM1/a19+HvlsX34e+Wz/zf8Amvxpws6JljYAAAAASUVORK5CYII=" alt="Figure: Barcode"><br/>
+                    <p><a href="#" id="mode-manual">غير قادر على المسح؟</a></p>
+                </li>
+            <li>
+                <p>أدخل رمز التحقق ذات الاستخدام الواحد والصادر من التطبيق ثم انقر على زر الحفظ لإتمام الإعداد.</p>
+                <p>ضع اسمًا للجهاز حتى يسهل عليك إدارة أجهزة المصادقة.</p>
+            </li>
+        </ol>
+
+        <form action="#" class="form-horizontal" id="kc-totp-settings-form" method="post">
+            <div class="form-group">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                    <label for="totp" class="pf-c-form__label pf-c-form__label-text">رمز لمرة واحدة</label> <span class="required">*</span>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                    <input type="text" id="totp" name="totp" autocomplete="one-time-code" class="pf-c-form-control"
+                           aria-invalid=""
+                           inputmode="numeric"
+                           dir="ltr"
+                    />
+
+
+                </div>
+                <input type="hidden" id="totpSecret" name="totpSecret" value="99WTPyhyRS6BK9Fk3Vzg" />
+                
+            </div>
+
+            <div class="form-group">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                    <label for="userLabel" class="pf-c-form__label pf-c-form__label-text">اسم الجهاز</label> 
+                </div>
+
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                    <input type="text" class="pf-c-form-control" id="userLabel" name="userLabel" autocomplete="off"
+                           aria-invalid="" dir="ltr"
+                    />
+
+                </div>
+            </div>
+
+            <div class="form-group">
+    <div id="kc-form-options" class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+        <div class="">
+            <div class="checkbox">
+                <label>
+                    <input type="checkbox" id="logout-sessions" name="logout-sessions" value="on">
+                    تسجيل الخروج من الأجهزة الأخرى
+                </label>
+            </div>
+        </div>
+    </div>
+
+                <div id="kc-form-buttons" class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                        <input type="submit"
+                               class="pf-c-button pf-m-primary pf-m-block btn-lg"
+                               id="saveTOTPBtn" value="إرسال"
+                        />
+                </div>
+            </div>
+        </form>
+
+
+
+
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

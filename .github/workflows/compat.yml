@@ -1,0 +1,78 @@
+name: Keycloak compatibility
+
+# Installs a theme built by the studio's own code on every Keycloak version listed in site/data/versions.json
+# and checks what the server serves (scripts/verify-kc.sh). This is what the Versions page promises.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/js/theme.js'
+      - 'site/js/zip.js'
+      - 'site/data/versions.json'
+      - 'scripts/verify-kc.sh'
+      - 'scripts/build-theme.js'
+      - '.github/workflows/compat.yml'
+  pull_request:
+    paths:
+      - 'site/js/theme.js'
+      - 'site/js/zip.js'
+      - 'site/data/versions.json'
+      - 'scripts/verify-kc.sh'
+      - 'scripts/build-theme.js'
+  schedule:
+    - cron: '43 5 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: compat-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      versions: ${{ steps.m.outputs.versions }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: m
+        run: echo "versions=$(jq -c '[.tested[] | {version, v2}]' site/data/versions.json)" >> "$GITHUB_OUTPUT"
+
+  verify:
+    name: Keycloak ${{ matrix.k.version }}
+    needs: matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        k: ${{ fromJSON(needs.matrix.outputs.versions) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: classic base, theme folder
+        env:
+          VERSION: ${{ matrix.k.version }}
+        run: scripts/verify-kc.sh "$VERSION" classic dir
+      - name: classic base, provider JAR
+        env:
+          VERSION: ${{ matrix.k.version }}
+        run: scripts/verify-kc.sh "$VERSION" classic jar
+      - name: v2 base, theme folder
+        if: ${{ matrix.k.v2 }}
+        env:
+          VERSION: ${{ matrix.k.version }}
+        run: scripts/verify-kc.sh "$VERSION" v2 dir
+      - name: v2 base, provider JAR
+        if: ${{ matrix.k.v2 }}
+        env:
+          VERSION: ${{ matrix.k.version }}
+        run: scripts/verify-kc.sh "$VERSION" v2 jar

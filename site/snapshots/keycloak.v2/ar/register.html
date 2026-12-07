@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html class="login-pf" lang="ar" dir="rtl">
+
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'">
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="color-scheme" content="light dark">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>تسجيل الدخول إلى Acme</title>
+        <link rel="icon" href="../res/login/keycloak.v2/img/favicon.ico" />
+        <link href="../res/common/keycloak/vendor/patternfly-v5/patternfly.min.css" rel="stylesheet" />
+        <link href="../res/common/keycloak/vendor/patternfly-v5/patternfly-addons.css" rel="stylesheet" />
+        <link href="../res/login/keycloak.v2/css/styles.css" rel="stylesheet" />
+    
+      
+    
+    
+    
+        
+    
+</head>
+
+<body id="keycloak-bg" class="" data-page-id="login-register">
+<div class="pf-v5-c-login">
+  <div class="pf-v5-c-login__container">
+    <header id="kc-header" class="pf-v5-c-login__header">
+      <div id="kc-header-wrapper"
+              class="pf-v5-c-brand">Acme</div>
+    </header>
+    <main class="pf-v5-c-login__main">
+      <div class="pf-v5-c-login__main-header">
+        <h1 class="pf-v5-c-title pf-m-3xl" id="kc-page-title"><!-- template: register.ftl -->
+
+            تسجيل
+</h1>
+        <div class="pf-v5-c-login__main-header-utilities">
+          <div class="pf-v5-c-form-control">
+            <select
+              aria-label="languages"
+              id="login-select-toggle"
+              onchange="if (this.value) window.location.href=this.value"
+            >
+                <option
+                  value=""
+                  
+                >
+                  الألمانية (Deutsch)
+                </option>
+                <option
+                  value=""
+                  
+                >
+                  الإسبانية (Español)
+                </option>
+                <option
+                  value=""
+                  
+                >
+                  الإنجليزية (English)
+                </option>
+                <option
+                  value=""
+                  selected
+                >
+                  العربية
+                </option>
+                <option
+                  value=""
+                  
+                >
+                  الفرنسية (Français)
+                </option>
+            </select>
+            <span class="pf-v5-c-form-control__utilities">
+              <span class="pf-v5-c-form-control__toggle-icon">
+                <svg
+                  class="pf-v5-svg"
+                  viewBox="0 0 320 512"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  role="img"
+                  width="1em"
+                  height="1em"
+                >
+                  <path
+                    d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"
+                  >
+                  </path>
+                </svg>
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="pf-v5-c-login__main-body">
+                <div class="pf-v5-u-mb-md-on-md">
+                    <div class=" subtitle">
+                        <span class="pf-v5-c-helper-text__item-text">
+                          <span class="pf-v5-c-form__label-required">*</span> الحقول المطلوبة
+                        </span>
+                    </div>
+                </div>
+
+
+<!-- template: register.ftl -->
+
+        <form id="kc-register-form" class="pf-v5-c-form pf-v5-u-w-100" action="#" method="post" novalidate="novalidate">
+	
+
+			<input type="hidden" id="locale" name="locale" value="ar"/>
+
+
+
+
+
+<div class="pf-v5-c-form__group">
+    <div class="pf-v5-c-form__group-label pf-v5-u-pb-xs">
+        <label for="username" class="pf-v5-c-form__label">
+        <span class="pf-v5-c-form__label-text">
+            اسم المستخدم
+        </span>
+                <span class="pf-v5-c-form__label-required" aria-hidden="true">&#42;</span>
+        </label>
+    </div>
+
+				<div class="">
+	<span class="pf-v5-c-form-control ">
+		<input type="text" id="username" name="username" value="" class="pf-v5-c-form-control"
+			aria-invalid=""
+			
+			autocomplete="username"
+			
+			
+			
+			
+			
+			
+			
+			
+		/>
+	</span>
+				</div>
+
+    <div id="input-error-container-username">
+    </div>
+</div>
+
+
+<div class="pf-v5-c-form__group">
+    <div class="pf-v5-c-form__group-label pf-v5-u-pb-xs">
+        <label for="password" class="pf-v5-c-form__label">
+        <span class="pf-v5-c-form__label-text">
+            كلمة المرور
+        </span>
+                <span class="pf-v5-c-form__label-required" aria-hidden="true">&#42;</span>
+        </label>
+    </div>
+
+    <div class="pf-v5-c-input-group">
+      <div class="pf-v5-c-input-group__item pf-m-fill">
+        <span class="pf-v5-c-form-control ">
+          <input id="password" name="password" value="" type="password" autocomplete="new-password" 
+                  aria-invalid=""/>
+        </span>
+      </div>
+      <div class="pf-v5-c-input-group__item">
+        <button class="pf-v5-c-button pf-m-control" type="button" aria-label="إظهار كلمة المرور"
+                aria-controls="password" data-password-toggle
+                data-icon-show="fa-eye fas" data-icon-hide="fa-eye-slash fas"
+                data-label-show="إظهار كلمة المرور" data-label-hide="إخفاء كلمة المرور" id="password-show-password">
+            <i class="fa-eye fas" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <div class="pf-v5-c-form__helper-text" aria-live="polite">
+        <div class="pf-v5-c-helper-text pf-v5-u-display-flex pf-v5-u-justify-content-space-between">
+        </div>
+    </div>
+
+
+    <div id="input-error-container-password">
+    </div>
+</div>
+
+
+<div class="pf-v5-c-form__group">
+    <div class="pf-v5-c-form__group-label pf-v5-u-pb-xs">
+        <label for="password-confirm" class="pf-v5-c-form__label">
+        <span class="pf-v5-c-form__label-text">
+            تأكيد كلمة المرور
+        </span>
+                <span class="pf-v5-c-form__label-required" aria-hidden="true">&#42;</span>
+        </label>
+    </div>
+
+    <div class="pf-v5-c-input-group">
+      <div class="pf-v5-c-input-group__item pf-m-fill">
+        <span class="pf-v5-c-form-control ">
+          <input id="password-confirm" name="password-confirm" value="" type="password" autocomplete="new-password" 
+                  aria-invalid=""/>
+        </span>
+      </div>
+      <div class="pf-v5-c-input-group__item">
+        <button class="pf-v5-c-button pf-m-control" type="button" aria-label="إظهار كلمة المرور"
+                aria-controls="password-confirm" data-password-toggle
+                data-icon-show="fa-eye fas" data-icon-hide="fa-eye-slash fas"
+                data-label-show="إظهار كلمة المرور" data-label-hide="إخفاء كلمة المرور" id="password-confirm-show-password">
+            <i class="fa-eye fas" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <div class="pf-v5-c-form__helper-text" aria-live="polite">
+        <div class="pf-v5-c-helper-text pf-v5-u-display-flex pf-v5-u-justify-content-space-between">
+        </div>
+    </div>
+
+
+    <div id="input-error-container-password-confirm">
+    </div>
+</div>
+
+
+
+
+
+
+
+<div class="pf-v5-c-form__group">
+    <div class="pf-v5-c-form__group-label pf-v5-u-pb-xs">
+        <label for="email" class="pf-v5-c-form__label">
+        <span class="pf-v5-c-form__label-text">
+            البريد الإلكتروني
+        </span>
+                <span class="pf-v5-c-form__label-required" aria-hidden="true">&#42;</span>
+        </label>
+    </div>
+
+				<div class="">
+	<span class="pf-v5-c-form-control ">
+		<input type="text" id="email" name="email" value="" class="pf-v5-c-form-control"
+			aria-invalid=""
+			
+			autocomplete="email"
+			
+			
+			
+			
+			
+			
+			
+			
+		/>
+	</span>
+				</div>
+
+    <div id="input-error-container-email">
+    </div>
+</div>
+
+
+
+
+
+
+
+<div class="pf-v5-c-form__group">
+    <div class="pf-v5-c-form__group-label pf-v5-u-pb-xs">
+        <label for="firstName" class="pf-v5-c-form__label">
+        <span class="pf-v5-c-form__label-text">
+            الاسم الأول
+        </span>
+                <span class="pf-v5-c-form__label-required" aria-hidden="true">&#42;</span>
+        </label>
+    </div>
+
+				<div class="">
+	<span class="pf-v5-c-form-control ">
+		<input type="text" id="firstName" name="firstName" value="" class="pf-v5-c-form-control"
+			aria-invalid=""
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		/>
+	</span>
+				</div>
+
+    <div id="input-error-container-firstName">
+    </div>
+</div>
+
+
+
+
+
+
+
+<div class="pf-v5-c-form__group">
+    <div class="pf-v5-c-form__group-label pf-v5-u-pb-xs">
+        <label for="lastName" class="pf-v5-c-form__label">
+        <span class="pf-v5-c-form__label-text">
+            الاسم الأخير
+        </span>
+                <span class="pf-v5-c-form__label-required" aria-hidden="true">&#42;</span>
+        </label>
+    </div>
+
+				<div class="">
+	<span class="pf-v5-c-form-control ">
+		<input type="text" id="lastName" name="lastName" value="" class="pf-v5-c-form-control"
+			aria-invalid=""
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		/>
+	</span>
+				</div>
+
+    <div id="input-error-container-lastName">
+    </div>
+</div>
+
+
+
+
+
+
+                <div id="kc-form-buttons" class="">
+                    <input class="pf-v5-c-button pf-v5-c-button pf-m-primary pf-m-block " type="submit" value="تسجيل جديد"/>
+                </div>
+
+            <div class="pf-v5-c-form__group pf-v5-c-login__main-footer-band">
+                <div id="kc-form-options" class=" pf-v5-c-login__main-footer-band-item">
+                    <div class="">
+                        <span><a href="#">» العودة إلى تسجيل الدخول</a></span>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+
+    <template id="errorTemplate">
+        <div class="pf-v5-c-form__helper-text" aria-live="polite">
+            <div class="pf-v5-c-helper-text pf-v5-u-display-flex pf-v5-u-justify-content-space-between">
+                <div class="pf-v5-c-helper-text__item pf-m-error">
+                    <ul class="pf-v5-c-helper-text__item-text pf-m-error kc-feedback-text">
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template id="errorItemTemplate">
+        <li></li>
+    </template>
+    
+
+
+
+          <div class="pf-v5-c-login__main-footer">
+<!-- template: register.ftl -->
+
+
+          </div>
+      </div>
+
+        <div class="pf-v5-c-login__main-footer">
+        </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

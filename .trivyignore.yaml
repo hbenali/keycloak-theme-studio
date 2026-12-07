@@ -1,0 +1,3 @@
+# Documented Trivy exceptions. Everything else is reported. Every entry needs
+# a written reason (why it is safe or unavoidable), and is reviewed periodically.
+# None yet.
