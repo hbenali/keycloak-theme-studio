@@ -2,7 +2,7 @@
 
 Design a Keycloak login theme in your browser, preview it on desktop and mobile, and download it ready to install.
 
-**Live studio: <https://kctheme.hbenali.ovh>**
+**Live studio: <https://kctheme.hbenali.ovh>** · [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%99%A5-ea4aaa)](https://github.com/sponsors/hbenali)
 
 Everything runs in the browser. Your logo, colours and texts are never uploaded.
 
@@ -25,6 +25,7 @@ Everything runs in the browser. Your logo, colours and texts are never uploaded.
 - **Per-language words**: reword the sign-in texts for each language without touching the others.
 - **Download** a theme folder (`.zip`) or a provider JAR (`.jar`). Save and reopen your design as JSON.
 - The studio itself is available in English and French.
+- **Installable and offline**: it is a PWA, so you can add it to your desktop or phone and keep designing without a connection (pages you have viewed stay available).
 
 The generated theme is CSS, one small script, images and message files on top of Keycloak's own theme. It has no template overrides, so it keeps working when Keycloak changes its pages.
 

@@ -77,3 +77,8 @@ test('snapshot clean-up never touches text: words starting with "on" survive', (
   const s = read('snapshots/keycloak/en/configure-otp.html');
   assert.match(s, /Install one of the following applications/);
 });
+
+test('sponsor link and FUNDING.yml point to the same GitHub Sponsors profile', () => {
+  assert.match(read('index.html'), /href="https:\/\/github\.com\/sponsors\/hbenali"[^>]*rel="noopener noreferrer"/);
+  assert.match(readFileSync(new URL('../.github/FUNDING.yml', import.meta.url), 'utf8'), /^github: hbenali$/m);
+});

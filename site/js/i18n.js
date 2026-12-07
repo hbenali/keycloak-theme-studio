@@ -13,6 +13,7 @@ export const FR = {
   'Language': 'Langue',
   'Switch between light and dark interface': "Basculer l'interface entre clair et sombre",
   'Runs entirely in your browser: your logo, colours and texts are never uploaded. MIT licensed.': "Tout se passe dans votre navigateur : logo, couleurs et textes ne sont jamais envoyés. Licence MIT.",
+  'Sponsor this project': 'Soutenir le projet',
   'Not affiliated with the Keycloak project.': 'Sans lien avec le projet Keycloak.',
   // rail
   'Theme settings': 'Réglages du thème',
