@@ -109,3 +109,11 @@ test('a top-corner switch moves to the bottom on phones, where the language sele
   }
   for (const corner of ['bottom-end', 'bottom-start']) assert.doesNotMatch(css({ switcher: { enabled: true, corner } }), /\.kts-switch\{top:auto/, corner);
 });
+
+// Keycloak's header grid has a 16px column gap that its column widths do not account for, so the language dropdown
+// overhangs the card's content edge by 16px (measured in the preview, with and without our theme).
+test('v2: the language dropdown stays inside the card content edge', () => {
+  const c = css({ base: 'v2' });
+  assert.match(c, /\.pf-v5-c-login__main-header\{[^}]*column-gap:0/);
+  assert.match(c, /\.pf-v5-c-login__main-header-utilities\{[^}]*margin-inline-start:16px/);
+});
